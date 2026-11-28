@@ -1,0 +1,10 @@
+# Vercel serves the website pages only. The dashboard and shop server need a Node host (see README).
+/admin
+/content
+/data
+/package.json
+/add-user.bat
+/start-dashboard.bat
+/.env
+/.env.example
+/README.md
