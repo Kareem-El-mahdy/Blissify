@@ -237,7 +237,8 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
   function serveFile(req, res, pathname) {
     let p;
     try { p = decodeURIComponent(pathname); } catch { throw new HttpError(400, 'bad path'); }
-    if (p === '/admin') { res.writeHead(302, { Location: '/admin/' }); return res.end(); }
+    // /admin, /Admin, /ADMIN/ ... all land on the dashboard
+    if (/^\/admin\/?$/i.test(p) && p !== '/admin/') { res.writeHead(302, { Location: '/admin/' }); return res.end(); }
     if (p.endsWith('/')) p += 'index.html';
     let base, rel;
     if (p.startsWith('/admin/')) { base = path.join(__dirname, 'public'); rel = p.slice(7); }

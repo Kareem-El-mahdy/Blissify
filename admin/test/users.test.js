@@ -41,6 +41,8 @@ test('with no account the dashboard is locked; the website and shop stay open', 
   assert.deepEqual((await call('GET', '/api/session')).json, { signedIn: false, needsLogin: true, hasUsers: false, user: '' });
   assert.equal((await signIn('', '')).status, 401);
   for (const url of ['/', '/games.html', '/api/shop/products']) assert.equal((await call('GET', url)).status, 200, url);
+  for (const url of ['/admin', '/Admin', '/ADMIN/']) assert.equal((await call('GET', url)).headers.location, '/admin/', url);
+  assert.equal((await call('GET', '/admin/')).status, 200);
 });
 
 test('sign in with username and password; sign out; removed accounts are thrown out', async (t) => {

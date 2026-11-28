@@ -1,6 +1,8 @@
-# Vercel serves the website pages only. The dashboard and shop server need a Node host (see README).
-/admin
-/content
+# Vercel is the preview link: the website, plus the dashboard screens as a view-only demo (sample data).
+# The real dashboard and shop server need a Node host (see README).
+/admin/*
+!/admin/public
+/content/backups
 /data
 /package.json
 /add-user.bat

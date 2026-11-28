@@ -44,6 +44,12 @@ on the server first, then
 HOST=0.0.0.0 PORT=5400 node admin/server.js
 ```
 
+### Preview on Vercel
+
+Vercel shows the website and, at `/admin`, a view-only demo of the dashboard filled with made-up sample
+data (`admin/public/demo.js` answers instead of a server; it only runs on `*.vercel.app`). Nothing there is
+saved and no real orders are shown. `node admin/demo-data.js` rebuilds the sample data.
+
 **Do not edit by hand** anything between `<!-- cms:... -->` and `<!-- /cms:... -->` in `index.html`:
 the next save replaces it. Change `content/site.json` and run `npm run build`. Everything outside the
 markers is edited as before. Tests: `npm test`.
