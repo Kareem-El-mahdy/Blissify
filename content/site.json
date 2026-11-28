@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "stats": [
+    "Operating in over 7 countries",
+    "98% Customer Satisfaction",
+    "Trained 3000+ Professionals",
+    "+1000 Employees Engaged"
+  ],
+  "partners": [
+    {
+      "src": "assets/partners/partner-01.png",
+      "name": "COA Holding Company"
+    },
+    {
+      "src": "assets/partners/partner-02.png",
+      "name": "Beyond Insurance Brokerage"
+    },
+    {
+      "src": "assets/partners/partner-03.png",
+      "name": "Accepted Deviation"
+    },
+    {
+      "src": "assets/partners/partner-04.png",
+      "name": "WiselyInsure"
+    },
+    {
+      "src": "assets/partners/partner-05.png",
+      "name": "Mär"
+    },
+    {
+      "src": "assets/partners/partner-06.png",
+      "name": "Mint"
+    },
+    {
+      "src": "assets/partners/partner-07.png",
+      "name": "TMS"
+    },
+    {
+      "src": "assets/partners/partner-08.png",
+      "name": "Fahim"
+    },
+    {
+      "src": "assets/partners/partner-09.png",
+      "name": "Construction"
+    },
+    {
+      "src": "assets/partners/partner-10.png",
+      "name": "DCarbon Global"
+    },
+    {
+      "src": "assets/partners/partner-11.png",
+      "name": "Carina"
+    },
+    {
+      "src": "assets/partners/partner-12.png",
+      "name": "MWG Advertising Agency"
+    },
+    {
+      "src": "assets/partners/partner-13.png",
+      "name": "Rawa"
+    },
+    {
+      "src": "assets/partners/partner-14.png",
+      "name": "TSME Technology Strategies"
+    },
+    {
+      "src": "assets/partners/partner-15.png",
+      "name": "KONE"
+    },
+    {
+      "src": "assets/partners/partner-16.png",
+      "name": "Mrsool"
+    },
+    {
+      "src": "assets/partners/partner-17.png",
+      "name": "Tricom Controls"
+    },
+    {
+      "src": "assets/partners/partner-18.png",
+      "name": "ant"
+    },
+    {
+      "src": "assets/partners/partner-19.png",
+      "name": "BE Telecom"
+    },
+    {
+      "src": "assets/partners/partner-20.png",
+      "name": "Heallo Care"
+    },
+    {
+      "src": "assets/partners/partner-21.png",
+      "name": "Partner logo"
+    },
+    {
+      "src": "assets/partners/partner-22.png",
+      "name": "Maqam Cosmetics"
+    },
+    {
+      "src": "assets/partners/partner-23.png",
+      "name": "Interior Zone Academy"
+    },
+    {
+      "src": "assets/partners/partner-24.png",
+      "name": "Tatbeek Digital Transformation"
+    },
+    {
+      "src": "assets/partners/partner-25.png",
+      "name": "WFRLEY"
+    },
+    {
+      "src": "assets/partners/partner-26.png",
+      "name": "Tech-Hub"
+    },
+    {
+      "src": "assets/partners/partner-27.png",
+      "name": "Hagras Group"
+    },
+    {
+      "src": "assets/partners/partner-28.png",
+      "name": "Furvive"
+    },
+    {
+      "src": "assets/partners/partner-29.png",
+      "name": "SubsBase"
+    },
+    {
+      "src": "assets/partners/partner-30.png",
+      "name": "Ministry of Communications and Information Technology"
+    },
+    {
+      "src": "assets/partners/partner-31.png",
+      "name": "AAST Entrepreneurship Center"
+    },
+    {
+      "src": "assets/partners/partner-32.png",
+      "name": "Vitrine Furniture"
+    },
+    {
+      "src": "assets/partners/partner-33.png",
+      "name": "Wisely Wellness"
+    },
+    {
+      "src": "assets/partners/partner-34.png",
+      "name": "evRAID"
+    },
+    {
+      "src": "assets/partners/partner-35.png",
+      "name": "FlakeTech"
+    },
+    {
+      "src": "assets/partners/partner-36.png",
+      "name": "iFIT"
+    },
+    {
+      "src": "assets/partners/partner-37.png",
+      "name": "DataScience"
+    },
+    {
+      "src": "assets/partners/partner-38.png",
+      "name": "DOTS"
+    },
+    {
+      "src": "assets/partners/partner-39.png",
+      "name": "TMG Online Sales Branch"
+    },
+    {
+      "src": "assets/partners/partner-40.png",
+      "name": "Guide Academy"
+    },
+    {
+      "src": "assets/partners/partner-41.png",
+      "name": "Adsero"
+    },
+    {
+      "src": "assets/partners/partner-42.png",
+      "name": "SkyLife"
+    },
+    {
+      "src": "assets/partners/partner-43.png",
+      "name": "Petsoffice"
+    },
+    {
+      "src": "assets/partners/partner-44.png",
+      "name": "Nouvelage Aesthetic Clinics"
+    },
+    {
+      "src": "assets/partners/partner-45.png",
+      "name": "Speakol"
+    },
+    {
+      "src": "assets/partners/partner-46.png",
+      "name": "Banque du Caire"
+    },
+    {
+      "src": "assets/partners/partner-47.png",
+      "name": "Malabisy"
+    },
+    {
+      "src": "assets/partners/partner-48.png",
+      "name": "Career180"
+    },
+    {
+      "src": "assets/partners/partner-49.png",
+      "name": "ACTA"
+    },
+    {
+      "src": "assets/uploads/partners/20261127233318-509731e9.png",
+      "name": "Company Profile"
+    }
+  ],
+  "academy": {
+    "lead": "Five programs that take you from HR fundamentals to AI, analytics and strategy. Pick your path and grow with us.",
+    "finishLink": "https://docs.google.com/forms/d/e/1FAIpQLSfn81_RMctIK4GxU1XEvrixW-dxt9kWBFFdUnDTuFfHtu4msA/viewform",
+    "courses": [
+      {
+        "title": "HR Journey",
+        "description": "Get the full picture of HR, from recruitment and onboarding to engagement, rewards, employee relations and development.",
+        "link": "https://docs.google.com/forms/d/e/1FAIpQLSfn81_RMctIK4GxU1XEvrixW-dxt9kWBFFdUnDTuFfHtu4msA/viewform"
+      },
+      {
+        "title": "Advanced HR Journey",
+        "description": "Made for HR professionals who want to go beyond daily tasks and start using data, business thinking and stronger HR systems to make better decisions.",
+        "link": "https://docs.google.com/forms/d/e/1FAIpQLSfn81_RMctIK4GxU1XEvrixW-dxt9kWBFFdUnDTuFfHtu4msA/viewform"
+      },
+      {
+        "title": "AI Journey",
+        "description": "See how AI can actually fit into your HR work, helping you save time, analyze information, automate repetitive tasks and work smarter.",
+        "link": "https://docs.google.com/forms/d/e/1FAIpQLSfn81_RMctIK4GxU1XEvrixW-dxt9kWBFFdUnDTuFfHtu4msA/viewform"
+      },
+      {
+        "title": "Strategic HR Budgeting",
+        "description": "Understand where the HR budget goes, forecast what the business will need and learn how to justify HR spending with numbers and ROI.",
+        "link": "https://docs.google.com/forms/d/e/1FAIpQLSfn81_RMctIK4GxU1XEvrixW-dxt9kWBFFdUnDTuFfHtu4msA/viewform"
+      },
+      {
+        "title": "HR Analytics",
+        "description": "Make sense of your HR data. Choose the right metrics, build dashboards, spot useful patterns and present insights clearly to management.",
+        "link": "https://docs.google.com/forms/d/e/1FAIpQLSfn81_RMctIK4GxU1XEvrixW-dxt9kWBFFdUnDTuFfHtu4msA/viewform"
+      }
+    ]
+  },
+  "testimonials": [
+    {
+      "type": "quote",
+      "text": "Dear blissify Team, I wanted to extend our heartfelt thanks for the exceptional team-building event you organized. It was a truly memorable experience that brought our team closer together and improved our collaboration skills.",
+      "name": "Mohamed Mostafa",
+      "role": "CEO of Wafrley",
+      "size": ""
+    },
+    {
+      "type": "photo",
+      "src": "assets/photos/testimonials/nestle-certificate.webp",
+      "alt": "blissify Great Place to Work certification",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "type": "quote",
+      "text": "I recently had the pleasure working with blissify for HR consulting and I couldn’t be more satisfied with their services. Amany Helmy provided exceptional support and handled my team with the utmost care and professionalism. Her expertise and personalized approach made a positive impact on our operations. I highly recommend blissify and Amany Helmy to any organization looking for HR consulting services.",
+      "name": "Abdlerahman gazea",
+      "role": "CEO of interior zone",
+      "size": "wide"
+    },
+    {
+      "type": "video",
+      "src": "assets/videos/testimonials/feedback-1.mp4",
+      "poster": "assets/videos/testimonials/feedback-1-poster.webp",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "type": "quote",
+      "text": "The event was fantastic! We had so much fun and participated in numerous engaging activities.",
+      "name": "Mohamed Omar",
+      "role": "Unit Sourcing Manager",
+      "size": "s"
+    },
+    {
+      "type": "video",
+      "src": "assets/videos/testimonials/feedback-2.mp4",
+      "poster": "assets/videos/testimonials/feedback-2-poster.webp",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "type": "quote",
+      "text": "I had the best time ever. For the first time, I felt completely engaged, and I learned things about myself and my team that I never knew before. It was truly a great experience.",
+      "name": "Mariam Selim",
+      "role": "Senior Project Coordinator",
+      "size": "m"
+    },
+    {
+      "type": "quote",
+      "text": "It was a great day filled with fun and fantastic organization. The team's energy was contagious, and the games were excellent.",
+      "name": "Sara",
+      "role": "Human Resources Director",
+      "size": "m"
+    },
+    {
+      "type": "video",
+      "src": "assets/videos/testimonials/feedback-3.mp4",
+      "poster": "assets/videos/testimonials/feedback-3-poster.webp",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "type": "quote",
+      "text": "The day was amazing! It was not only fun but also packed with valuable lessons. I truly enjoyed it, and the content we learned was incredible.",
+      "name": "Prener Chanaia",
+      "role": "Unit Sourcing Manager",
+      "size": "m"
+    },
+    {
+      "type": "video",
+      "src": "assets/videos/testimonials/feedback-4.mp4",
+      "poster": "assets/videos/testimonials/feedback-4-poster.webp",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "type": "quote",
+      "text": "The engagement and ideas were beyond expectations. The energy remained high even after five hours, just as it was at the start.",
+      "name": "Amr Chahin",
+      "role": "Africa Sourcing Manager",
+      "size": "m"
+    },
+    {
+      "type": "quote",
+      "text": "The day was incredible. We did a lot of activities and felt like kids again, having a great time!",
+      "name": "Sohair El Ekbely",
+      "role": "Sourcing Specialist",
+      "size": "s"
+    },
+    {
+      "type": "video",
+      "src": "assets/videos/testimonials/feedback-5.mp4",
+      "poster": "assets/videos/testimonials/feedback-5-poster.webp",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "type": "quote",
+      "text": "The day was wonderful. For the first time in two years, we felt genuinely engaged as a team, and it made a huge difference.",
+      "name": "Mohamed Tantawy",
+      "role": "",
+      "size": "m"
+    }
+  ],
+  "services": [
+    {
+      "id": "service-hr",
+      "highlight": "HR",
+      "title": "Consultation & CHRO as a Service",
+      "tagline": "Less Firefighting. More Structure.",
+      "lead": "From company policies and job descriptions to performance management and talent planning, we build HR systems that work together and grow with your business.",
+      "button": "Elevate Your HR",
+      "contactName": "HR Consulting",
+      "footerRank": 1,
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/photos/services/hr-1.webp",
+          "alt": "blissify HR session",
+          "width": 1920,
+          "height": 1280,
+          "position": "center"
+        },
+        {
+          "type": "video",
+          "src": "assets/videos/services/hr-2.mp4",
+          "poster": "assets/videos/services/hr-2-poster.webp",
+          "alt": "blissify HR workshop",
+          "width": 480,
+          "height": 854
+        }
+      ]
+    },
+    {
+      "id": "service-engagement",
+      "highlight": "Employee",
+      "title": "Engagement Programs",
+      "tagline": "More Than Just a Fun Day.",
+      "lead": "We turn one-off activities into meaningful employee experiences through team building, recognition, and interactive programs that help people connect and feel part of the team.",
+      "button": "Engage Your Team",
+      "contactName": "Employee Engagement",
+      "footerRank": 0,
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/photos/services/engagement-1.webp",
+          "alt": "blissify team building game",
+          "width": 853,
+          "height": 1280,
+          "position": "center"
+        },
+        {
+          "type": "image",
+          "src": "assets/photos/services/engagement-2.webp",
+          "alt": "blissify engagement activity",
+          "width": 1280,
+          "height": 853,
+          "position": "32% 50%"
+        }
+      ]
+    },
+    {
+      "id": "service-recruitment",
+      "highlight": "Vibrant",
+      "title": "Recruitment Process",
+      "tagline": "The Right Hire Goes Beyond the CV.",
+      "lead": "We look beyond qualifications to understand the skills, competencies, and values each role needs, creating a more engaging recruitment experience and helping companies make better hiring decisions.",
+      "button": "Find Your Top Talent",
+      "contactName": "Recruitment",
+      "footerRank": 3,
+      "media": [
+        {
+          "type": "video",
+          "src": "assets/videos/services/recruitment-1.mp4",
+          "poster": "assets/videos/services/recruitment-1-poster.webp",
+          "alt": "blissify assessment discussion",
+          "width": 480,
+          "height": 854
+        },
+        {
+          "type": "image",
+          "src": "assets/photos/services/recruitment-2.webp",
+          "alt": "blissify recruitment interview",
+          "width": 1000,
+          "height": 1250,
+          "position": "center"
+        }
+      ]
+    },
+    {
+      "id": "service-training",
+      "highlight": "Training",
+      "title": "& Game-Based Learning",
+      "tagline": "Less Listening. More Doing.",
+      "lead": "We make learning practical through simulations, challenges, and game-based workshops where employees practice real skills instead of just hearing about them.",
+      "button": "Train in the Fun Way",
+      "contactName": "Training",
+      "footerRank": 2,
+      "media": [
+        {
+          "type": "video",
+          "src": "assets/videos/services/training-1.mp4",
+          "poster": "assets/videos/services/training-1-poster.webp",
+          "alt": "blissify training workshop",
+          "width": 480,
+          "height": 854
+        },
+        {
+          "type": "image",
+          "src": "assets/photos/services/training-2.webp",
+          "alt": "blissify game-based learning",
+          "width": 768,
+          "height": 1152,
+          "position": "center"
+        }
+      ]
+    }
+  ]
+}

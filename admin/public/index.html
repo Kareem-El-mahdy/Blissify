@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>blissify dashboard</title>
+<link rel="icon" type="image/png" href="/assets/logos/b.png">
+<link rel="stylesheet" href="style.css">
+<script src="logo.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+  <form id="login" class="login" hidden>
+    <h1><img src="/assets/logos/Main.png" alt="blissify"><span>Dashboard</span></h1>
+    <div id="login-fields">
+      <label for="username">Username</label>
+      <input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Sign in</button>
+    </div>
+    <p id="no-user" class="hint" hidden>There is no account yet. Double-click <b>add-user.bat</b> in the website folder, create your username and password, then refresh this page.</p>
+    <p id="login-error" class="error" role="alert"></p>
+  </form>
+
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand"><img src="/assets/logos/Main.png" alt="blissify"><span>Dashboard</span></div>
+      <nav id="tabs" class="menu" aria-label="Dashboard sections"></nav>
+      <div class="side-foot">
+        <span id="whoami"></span>
+        <a href="/" target="_blank" rel="noopener">Open website</a>
+        <button id="logout" type="button" hidden>Sign out</button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="top">
+        <div>
+          <h1 id="title"></h1>
+          <span id="state" class="state" role="status"></span>
+        </div>
+        <div class="actions">
+          <button id="undo" class="btn" type="button">Undo last save</button>
+          <button id="publish" class="btn dark" type="button">Publish to GitHub</button>
+          <button id="save" class="btn primary" type="button">Save</button>
+        </div>
+      </header>
+      <nav id="filters" class="chips" aria-label="Website sections" hidden></nav>
+      <p id="message" class="message" role="alert" hidden></p>
+      <main id="panel"></main>
+    </div>
+  </div>
+
+  <dialog id="confirm-dialog">
+    <p id="confirm-text"></p>
+    <div class="actions">
+      <button id="confirm-ok" class="btn primary" type="button">Yes</button>
+      <button id="confirm-cancel" class="btn" type="button">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="logo-dialog">
+    <h2>Prepare the logo</h2>
+    <div class="compare">
+      <figure><figcaption>Original</figcaption><canvas id="logo-before"></canvas></figure>
+      <figure class="strip"><figcaption>How it will look on the website</figcaption><canvas id="logo-after"></canvas></figure>
+    </div>
+    <label class="row"><input id="logo-remove" type="checkbox"> Remove background</label>
+    <label class="row">Removal strength <input id="logo-tolerance" type="range" min="5" max="120" value="36"></label>
+    <label class="row">Logo size <input id="logo-scale" type="range" min="50" max="150" value="100"></label>
+    <label class="row">Company name <input id="logo-name" type="text" maxlength="80"></label>
+    <p class="hint">Background removal works on a plain background (white or one colour). If the background is a photo, use a transparent PNG logo.</p>
+    <div class="actions">
+      <button id="logo-ok" class="btn primary" type="button">Add logo</button>
+      <button id="logo-cancel" class="btn" type="button">Cancel</button>
+    </div>
+  </dialog>
+</body>
+</html>

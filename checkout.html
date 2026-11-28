@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Checkout · blissify</title>
+<link rel="icon" type="image/png" href="assets/logos/b.png">
+<style>
+  @font-face { font-family: bb; src: url("assets/fonts/Binter%20Display%20Font.otf"); font-display: swap; }
+  :root { --navy: #1b1851; --yellow: #ffc70a; --red: #ef4242; --line: #dcdbea; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--navy); color: var(--navy); font: 16px/1.6 "Segoe UI", system-ui, Arial, sans-serif; }
+  h1, h2, .nav a, .pay, .total { font-family: bb, serif; }
+  .nav { width: min(760px, 100% - 32px); margin: 14px auto 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 22px; border-radius: 999px; background: rgba(12, 10, 40, .92); }
+  .nav img { display: block; height: 28px; filter: brightness(100); }
+  .nav a { color: #fff; text-decoration: none; font-size: 15px; }
+  main { width: min(640px, 100% - 24px); margin: 22px auto 50px; display: flex; flex-direction: column; gap: 14px; }
+  h1 { margin: 0; color: #fff; font-size: 2.2rem; text-align: center; }
+  h2 { margin: 0 0 10px; font-size: 1.2rem; }
+  .card { padding: 16px; border-radius: 18px; background: #fff; }
+  .product { display: flex; gap: 14px; align-items: center; }
+  .product img { width: 90px; height: 90px; object-fit: contain; border-radius: 12px; background: #f2f1f8; }
+  .product h2 { margin: 0; }
+  .stock { font-size: .85rem; color: #2c7a3f; font-weight: 600; }
+  .notice { margin: -4px 0 12px; font-size: .82rem; color: #66638c; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .thumbs:empty, .about:empty { display: none; }
+  .thumbs button { width: 54px; height: 54px; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #f2f1f8; cursor: pointer; }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .about { margin: 10px 0 0; font-size: .92rem; white-space: pre-line; overflow-wrap: anywhere; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wide { grid-column: 1 / -1; }
+  label { display: flex; flex-direction: column; gap: 3px; font-size: .85rem; font-weight: 600; }
+  input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-weight: 400; color: inherit; background: #fff; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
+  .methods { display: flex; flex-direction: column; gap: 8px; }
+  .method { flex-direction: row; align-items: center; gap: 10px; padding: 12px; border: 2px solid var(--line); border-radius: 12px; font-size: .95rem; cursor: pointer; }
+  .method input { width: auto; }
+  .method:has(input:checked) { border-color: var(--navy); background: #fff8e0; }
+  .instapay { margin-top: 10px; padding: 12px; border-radius: 12px; background: #f2f1f8; font-size: .92rem; white-space: pre-line; overflow-wrap: anywhere; }
+  .sums { display: flex; flex-direction: column; gap: 4px; }
+  .sums div { display: flex; justify-content: space-between; gap: 12px; }
+  .total { font-size: 1.35rem; border-top: 1px solid var(--line); padding-top: 6px; }
+  .pay { width: 100%; margin-top: 12px; padding: 13px; border: 0; border-radius: 999px; background: var(--yellow); color: var(--navy); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+  .pay:disabled { opacity: .55; cursor: default; }
+  .error { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #fde8e8; color: #8d1c1c; }
+  .done { text-align: center; }
+  .done strong { display: block; font-size: 1.15rem; overflow-wrap: anywhere; }
+  .link { color: var(--navy); font-weight: 700; }
+  @media (max-width: 520px) {
+    body { font-size: 15px; }
+    h1 { font-size: 1.7rem; }
+    .card { padding: 13px; }
+    input, select, textarea { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html"><img src="assets/logos/Main.png" alt="blissify"></a>
+    <a href="games.html">&larr; Back to Games</a>
+  </nav>
+  <main>
+    <h1>Checkout</h1>
+    <section class="card" id="status" role="status">Loading…</section>
+
+    <form id="form" hidden novalidate>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <section class="card">
+          <div class="product">
+            <img id="image" alt="">
+            <div>
+              <h2 id="name"></h2>
+              <div id="price"></div>
+              <div class="stock" id="left"></div>
+            </div>
+          </div>
+          <div class="thumbs" id="thumbs"></div>
+          <p class="about" id="about"></p>
+          <label style="margin-top:12px;max-width:140px">Quantity <input id="qty" type="number" min="1" value="1" inputmode="numeric" required></label>
+        </section>
+
+        <section class="card">
+          <h2>Delivery details</h2>
+          <p class="notice">Your details are saved as you type, so blissify can help you finish your order.</p>
+          <div class="grid">
+            <label class="wide">Full name <input name="name" autocomplete="name" maxlength="60" required></label>
+            <label>Mobile number <input name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="01xxxxxxxxx" required></label>
+            <label>Email <input name="email" type="email" autocomplete="email" maxlength="80" required></label>
+            <label>Governorate <select name="governorate" required><option value="">Choose…</option></select></label>
+            <label>City / area <input name="city" autocomplete="address-level2" maxlength="60" required></label>
+            <label class="wide">Full address <input name="address" autocomplete="street-address" maxlength="200" placeholder="Street, building, floor, apartment" required></label>
+            <label class="wide">Notes (optional) <textarea name="notes" rows="2" maxlength="300"></textarea></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Payment</h2>
+          <div class="methods" id="methods"></div>
+          <div id="instapay" hidden>
+            <div class="instapay" id="instapay-text"></div>
+            <label style="margin-top:10px">Your InstaPay name or transfer reference (if you already sent it) <input name="transferRef" maxlength="80"></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="sums">
+            <div><span>Products</span><span id="subtotal"></span></div>
+            <div><span>Delivery</span><span id="delivery"></span></div>
+            <div class="total"><span>Total</span><span id="total"></span></div>
+          </div>
+          <p class="error" id="error" role="alert" hidden></p>
+          <button class="pay" id="pay" type="submit">Place order</button>
+        </section>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var form = $('form'), status = $('status'), qty = $('qty');
+      var id = new URLSearchParams(location.search).get('game');
+      var shop, product;
+      // anonymous visit counting for the dashboard (a random id, no personal data)
+      function count(step, game) {
+        var visitor = '';
+        try { visitor = localStorage.getItem('blissify-visitor') || ''; } catch (e) {}
+        if (!/^[a-f0-9]{24}$/.test(visitor)) {
+          visitor = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function (b) { return (b + 256).toString(16).slice(1); }).join('');
+          try { localStorage.setItem('blissify-visitor', visitor); } catch (e) {}
+        }
+        fetch('api/shop/visit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'x-blissify-shop': '1' }, body: JSON.stringify({ step: step, game: game, visitor: visitor }) }).catch(function () {});
+      }
+      var NAMES = { paymob: 'Pay online with Paymob (card or wallet)', instapay: 'InstaPay transfer', cod: 'Cash on delivery' };
+      function egp(n) { return Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' EGP'; }
+      function say(text, linkText, href) {
+        status.hidden = false; status.textContent = text + ' ';
+        if (linkText) { var a = document.createElement('a'); a.className = 'link'; a.href = href; a.textContent = linkText; status.appendChild(a); }
+      }
+      function chosen() { var r = form.querySelector('input[name="method"]:checked'); return r ? r.value : ''; }
+      function sums() {
+        var n = Math.max(1, Math.min(Number(qty.max) || 1, Math.floor(Number(qty.value) || 1)));
+        var sub = Math.round(product.price * 100) * n / 100;
+        $('subtotal').textContent = egp(sub);
+        $('delivery').textContent = shop.deliveryFee ? egp(shop.deliveryFee) : 'Free';
+        $('total').textContent = egp(sub + shop.deliveryFee);
+        var method = chosen();
+        $('instapay').hidden = method !== 'instapay';
+        if (method === 'instapay') {
+          $('instapay-text').textContent = 'Send ' + egp(sub + shop.deliveryFee) + ' by InstaPay to: ' + shop.methods.instapay.address + '\nThen write the name or reference number of your transfer below.\nWe ship your order once we confirm the payment.';
+        }
+        $('pay').textContent = method === 'paymob' ? 'Continue to payment' : 'Place order';
+      }
+
+      fetch('api/shop/products').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (data) {
+        shop = data;
+        product = data.products.filter(function (p) { return p.id === id; })[0];
+        if (!product) return say('This product was not found.', 'See all games', 'games.html');
+        count('game', product.id);
+        document.title = product.name + ' · blissify';
+        if (!product.available) return say(product.name + ' is sold out.', 'See other games', 'games.html');
+        status.hidden = true; form.hidden = false;
+        $('image').src = product.image.replace(/ /g, '%20'); $('image').alt = product.name;
+        $('name').textContent = product.name;
+        $('price').textContent = egp(product.price);
+        $('about').textContent = product.description;
+        if (product.images.length > 1) product.images.forEach(function (src) {
+          var b = document.createElement('button'), i = document.createElement('img');
+          b.type = 'button'; i.src = src.replace(/ /g, '%20'); i.alt = ''; b.appendChild(i);
+          b.onclick = function () { $('image').src = i.src; };
+          $('thumbs').appendChild(b);
+        });
+        // keep what was typed (only once there is a mobile number), a moment after typing stops
+        var wait, sent = '';
+        var keep = function () {
+          var f = form.elements, phone = f.phone.value.replace(/[\s-]/g, '');
+          if (form.hidden || !/^(\+?2)?01[0125]\d{8}$/.test(phone)) return;
+          var body = JSON.stringify({ game: product.id, qty: Number(qty.value), name: f.name.value, phone: phone, email: f.email.value, governorate: f.governorate.value, city: f.city.value, address: f.address.value });
+          if (body === sent) return;
+          sent = body;
+          fetch('api/shop/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'x-blissify-shop': '1' }, body: body }).catch(function () {});
+        };
+        form.addEventListener('input', function () { clearTimeout(wait); wait = setTimeout(keep, 1500); });
+        form.addEventListener('submit', function () { clearTimeout(wait); });
+        document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(wait); keep(); } });
+        var started = false;
+        form.addEventListener('input', function () { if (!started) { started = true; count('form', product.id); } });
+        $('left').textContent = product.available + ' available';
+        qty.max = Math.min(product.available, data.maxQuantity);
+        data.governorates.forEach(function (g) { var o = document.createElement('option'); o.textContent = g; o.value = g; form.elements.governorate.appendChild(o); });
+        ['paymob', 'instapay', 'cod'].filter(function (m) { return data.methods[m]; }).forEach(function (m, i) {
+          var label = document.createElement('label'), input = document.createElement('input');
+          label.className = 'method'; input.type = 'radio'; input.name = 'method'; input.value = m; input.checked = i === 0;
+          label.appendChild(input); label.appendChild(document.createTextNode(NAMES[m]));
+          $('methods').appendChild(label);
+        });
+        form.addEventListener('input', sums); form.addEventListener('change', sums);
+        sums();
+      }).catch(function () {
+        say('Online ordering is not available right now.', 'Contact us to order', 'index.html#contactus');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        var customer = {};
+        ['name', 'phone', 'email', 'governorate', 'city', 'address', 'notes', 'transferRef'].forEach(function (k) { customer[k] = form.elements[k].value; });
+        var button = $('pay'), error = $('error');
+        button.disabled = true; error.hidden = true;
+        fetch('api/shop/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-blissify-shop': '1' },
+          body: JSON.stringify({ method: chosen(), items: [{ id: product.id, qty: Number(qty.value) }], customer: customer })
+        }).then(function (r) { return r.json().then(function (body) { if (!r.ok) throw new Error(body.error); return body; }); }).then(function (order) {
+          if (order.redirect) { location.href = order.redirect; return; }
+          form.hidden = true;
+          status.hidden = false; status.className = 'card done'; status.textContent = '';
+          var title = document.createElement('h2'); title.textContent = 'Thank you! Your order is in.';
+          var number = document.createElement('strong'); number.textContent = 'Order number: ' + order.orderId;
+          var text = document.createElement('p');
+          text.textContent = order.instapay
+            ? 'Please send ' + egp(order.total) + ' by InstaPay to ' + order.instapay.address + ' and keep your order number. We ship after we receive the transfer.'
+            : 'You will pay ' + egp(order.total) + ' in cash when your order arrives.';
+          var back = document.createElement('a'); back.className = 'link'; back.href = 'games.html'; back.textContent = 'Back to Games';
+          [title, number, text, back].forEach(function (n) { status.appendChild(n); });
+          window.scrollTo(0, 0);
+        }).catch(function (err) {
+          button.disabled = false;
+          error.hidden = false; error.textContent = err.message && err.message !== 'Failed to fetch' ? err.message : 'Could not send the order. Check your connection and try again.';
+        });
+      });
+    })();
+  </script>
+<script src="assets/js/brand.js" defer></script>
+</body>
+</html>
