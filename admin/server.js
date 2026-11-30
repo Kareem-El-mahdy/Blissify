@@ -7,6 +7,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 const { pipeline } = require('stream');
 const { execFile } = require('child_process');
 const { validate, Invalid } = require('./lib/schema');
@@ -20,6 +21,23 @@ const UPLOAD_KINDS = ['partners', 'services', 'testimonials', 'games'];
 const LIMITS = { png: 12e6, jpg: 12e6, webp: 12e6, mp4: 80e6 };
 const SESSION_MS = 12 * 3600 * 1000;
 const LOOPBACK = ['127.0.0.1', 'localhost', '::1'];
+const SLOW_MS = 1000;                       // slower requests are written to the log
+const TEXT = /\.(html|css|js|json|svg|otf|ttf)$/i;
+const ADMIN_CSP = "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+const SITE_CSP = "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://api.web3forms.com https://www.facebook.com";
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()', 'Cross-Origin-Opener-Policy': 'same-origin',
+};
+
+// brotli when the browser takes it, otherwise gzip
+function encodingFor(req) {
+  const accepts = String(req.headers['accept-encoding'] || '');
+  return /\bbr\b/.test(accepts) ? 'br' : /\bgzip\b/.test(accepts) ? 'gzip' : '';
+}
+const compress = (data, encoding, quality) => (encoding === 'br'
+  ? zlib.brotliCompressSync(data, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: quality } })
+  : zlib.gzipSync(data, { level: 6 }));
 
 class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
 
@@ -28,9 +46,23 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
   const orderTimes = new Map();   // ip -> times of recent orders
   const visitTimes = new Map();
   const leadTimes = new Map();
+  const readTimes = new Map();
+  const ipOf = (req) => (env.TRUST_PROXY === '1' && String(req.headers['x-forwarded-for'] || '').split(',').pop().trim()) || req.socket.remoteAddress;
+  const isHttps = (req) => !!req.socket.encrypted || String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https';
+  // a private diary of suspicious or slow activity (never passwords or order details)
+  const logFile = path.join(root, 'data', 'security.log');
+  function note(req, event, extra = '') {
+    try {
+      fs.mkdirSync(path.dirname(logFile), { recursive: true });
+      if (fs.existsSync(logFile) && fs.statSync(logFile).size > 1e6) fs.renameSync(logFile, `${logFile}.old`);
+      const where = String(req.url || '').split('?')[0].replace(/BL-[0-9A-F]{16}/, 'BL-…').slice(0, 120);
+      fs.appendFileSync(logFile, `${new Date().toISOString()} ${event} ip=${ipOf(req)} ${req.method} ${JSON.stringify(where)} ${extra}\n`);
+    } catch (e) { console.error('log:', e.message); }
+  }
   const slowDown = (map, req, limit) => {
-    const forwarded = env.TRUST_PROXY === '1' && String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
-    const ip = forwarded || req.socket.remoteAddress;
+    const ip = ipOf(req);
+    // forget quiet addresses, so the lists cannot grow without end
+    if (map.size > 5000) for (const [key, times] of map) if (!times.some((t) => t > Date.now() - 600000)) map.delete(key);
     const recent = (map.get(ip) || []).filter((t) => t > Date.now() - 600000);
     if (recent.length >= limit) return false;
     map.set(ip, [...recent, Date.now()]);
@@ -47,7 +79,9 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
   const revision = (raw) => crypto.createHash('sha256').update(raw).digest('hex').slice(0, 16);
 
   const send = (res, status, body, headers = {}) => {
-    const data = Buffer.from(JSON.stringify(body));
+    let data = Buffer.from(JSON.stringify(body));
+    const encoding = data.length > 1024 ? encodingFor(res.req) : '';
+    if (encoding) { data = compress(data, encoding, 4); headers = { ...headers, 'Content-Encoding': encoding, Vary: 'Accept-Encoding' }; }
     res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': data.length, 'Cache-Control': 'no-store', ...headers });
     res.end(data);
   };
@@ -71,7 +105,7 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
     return s && s.until > Date.now() && stampOf(s.user) === s.stamp ? s.user : '';
   };
   const signedIn = (req) => allowNoLogin || !!userOf(req);
-  const cookie = (req, value, maxAge) => `blissify_admin=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}`;
+  const cookie = (req, value, maxAge) => `blissify_admin=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${!local || isHttps(req) ? '; Secure' : ''}`;
 
   // When it runs on a computer, it answers to that computer only (also blocks DNS-rebinding tricks).
   function guard(req) {
@@ -159,6 +193,7 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
   // The public shop: anyone may call these, so each one protects itself.
   async function shopApi(req, res, url) {
     const route = `${req.method} ${url.pathname}`;
+    if (req.method === 'GET' && !slowDown(readTimes, req, 600)) throw new HttpError(429, 'Too many requests');
     if (route === 'GET /api/shop/products') return send(res, 200, shop.products());
     const one = req.method === 'GET' && url.pathname.match(/^\/api\/shop\/orders\/(BL-[0-9A-F]{16})$/);
     if (one) return send(res, 200, shop.publicOrder(one[1]));
@@ -184,14 +219,14 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
     const route = `${req.method} ${url.pathname}`;
     if (route === 'GET /api/session') return send(res, 200, { signedIn: signedIn(req), needsLogin: !allowNoLogin, hasUsers: users.list(root).length > 0, user: userOf(req) });
     if (route === 'POST /api/login') {
-      const forwarded = env.TRUST_PROXY === '1' && String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
-      const ip = forwarded || req.socket.remoteAddress, a = attempts.get(ip) || { n: 0, until: 0 };
+      const ip = ipOf(req), a = attempts.get(ip) || { n: 0, until: 0 };
       if (a.n >= 5 && a.until > Date.now()) throw new HttpError(429, 'Too many wrong attempts. Wait 15 minutes');
       const body = await readJson(req, 2000);
       // counted before the slow password check, so many tries at once cannot slip through
       attempts.set(ip, { n: a.until > Date.now() ? a.n + 1 : 1, until: Date.now() + 15 * 60000 });
       const name = await users.check(root, body.username, body.password);
-      if (!name) throw new HttpError(401, 'Wrong username or password');
+      if (!name) { note(req, 'login-failed'); throw new HttpError(401, 'Wrong username or password'); }
+      note(req, 'login-ok');
       attempts.delete(ip);
       const t = crypto.randomBytes(32).toString('hex');
       sessions.set(t, { user: name, stamp: stampOf(name), until: Date.now() + SESSION_MS });
@@ -233,6 +268,8 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
     throw new HttpError(404, 'Not found');
   }
 
+  const packed = new Map();   // compressed copies of the text files
+
   // Only the public website and the dashboard screens are served. Code, data and .git are not.
   function serveFile(req, res, pathname) {
     let p;
@@ -251,8 +288,26 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
     let st;
     try { st = fs.statSync(file); } catch { throw new HttpError(404, 'Not found'); }
     if (!st.isFile()) throw new HttpError(404, 'Not found');
-    const headers = { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' };
-    if (p.startsWith('/admin/')) Object.assign(headers, { 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self'; script-src 'self'" });
+    const admin = p.startsWith('/admin/');
+    // pages, styles and scripts are checked every time; pictures, videos and fonts are kept by the browser
+    const media = /\.(webp|png|jpe?g|svg|mp4|otf|ttf|woff2|ico)$/i.test(file);
+    const cache = admin || !media ? 'no-cache' : p.startsWith('/assets/uploads/') ? 'public, max-age=31536000, immutable' : 'public, max-age=86400, stale-while-revalidate=604800';
+    const etag = `W/"${st.size.toString(36)}-${Math.round(st.mtimeMs).toString(36)}"`;
+    const headers = { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Cache-Control': cache, ETag: etag };
+    if (admin) headers['X-Frame-Options'] = 'DENY';
+    if (admin) headers['Content-Security-Policy'] = ADMIN_CSP;
+    else if (/\.html$/i.test(file)) headers['Content-Security-Policy'] = SITE_CSP;
+    if (req.headers['if-none-match'] === etag && !req.headers.range) { res.writeHead(304, headers); return res.end(); }
+    const encoding = TEXT.test(file) && st.size > 1024 && st.size < 3e6 && !req.headers.range ? encodingFor(req) : '';
+    if (encoding) {
+      const key = `${encoding}:${file}`;
+      let kept = packed.get(key);
+      if (!kept || kept.etag !== etag) packed.set(key, kept = { etag, data: compress(fs.readFileSync(file), encoding, 9) });
+      Object.assign(headers, { 'Content-Encoding': encoding, Vary: 'Accept-Encoding', 'Content-Length': kept.data.length });
+      delete headers['Accept-Ranges'];
+      res.writeHead(200, headers);
+      return res.end(req.method === 'HEAD' ? undefined : kept.data);
+    }
     let start = 0, end = st.size - 1, status = 200;
     const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
     if (range && (range[1] || range[2])) {
@@ -268,8 +323,20 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
     pipeline(fs.createReadStream(file, { start, end }), res, () => {});
   }
 
-  return http.createServer(async (req, res) => {
+  const server = http.createServer(async (req, res) => {
+    const began = Date.now();
+    res.on('finish', () => { if (Date.now() - began > SLOW_MS && String(req.url).startsWith('/api/')) note(req, 'slow', `ms=${Date.now() - began} status=${res.statusCode}`); });
     try {
+      for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
+      // online, everything goes through https
+      if (!local) {
+        if (isHttps(req)) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        else if (req.headers['x-forwarded-proto']) {
+          const site = /^https:\/\//.test(env.SITE_URL || '') ? env.SITE_URL.replace(/\/+$/, '') : `https://${String(req.headers.host || '').replace(/[^A-Za-z0-9.:-]/g, '')}`;
+          res.writeHead(308, { Location: site + (String(req.url).startsWith('/') ? req.url : '/') });
+          return res.end();
+        }
+      }
       const url = new URL(req.url, 'http://x');
       if (url.pathname.startsWith('/api/shop/')) await shopApi(req, res, url);
       else if (url.pathname.startsWith('/api/')) { guard(req); await api(req, res, url); }
@@ -278,10 +345,15 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
     } catch (e) {
       const status = e.status || (e instanceof Invalid ? 422 : 500);
       if (status === 500) console.error(e);
+      if ([401, 403, 429, 500].includes(status) && req.url !== '/api/session') note(req, 'refused', `status=${status}`);
       if (!res.headersSent) send(res, status, { error: status === 500 && !e.status ? 'The server had a problem' : e.message });
       else res.end();
     }
+    return undefined;
   });
+  server.headersTimeout = 20000;      // slow, half-sent requests are dropped
+  server.requestTimeout = 300000;     // long enough for a large video upload
+  return server;
 }
 
 module.exports = { createServer };

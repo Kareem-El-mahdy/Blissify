@@ -41,9 +41,9 @@ function partners(content) {
 function serviceMedia(m, fallbackAlt) {
   const alt = esc(m.alt || fallbackAlt);
   if (m.type === 'video') {
-    return `<video src="${url(m.src)}" poster="${url(m.poster)}" muted autoplay loop playsinline preload="metadata" aria-label="${alt}" width="${m.width}" height="${m.height}"></video>`;
+    return `<video src="${url(m.src)}" poster="${url(m.poster)}" muted loop playsinline preload="none" aria-label="${alt}" width="${m.width}" height="${m.height}"></video>`;
   }
-  return `<img src="${url(m.src)}" alt="${alt}" loading="eager" width="${m.width}" height="${m.height}" style="object-fit:cover;object-position:${esc(m.position || 'center')};">`;
+  return `<img src="${url(m.src)}" alt="${alt}" loading="lazy" decoding="async" width="${m.width}" height="${m.height}" style="object-fit:cover;object-position:${esc(m.position || 'center')};">`;
 }
 
 function services(content) {
@@ -111,7 +111,7 @@ function testimonials(content) {
   return content.testimonials.map((t) => {
     if (t.type === 'photo') {
       return `              <li class="tst__card tst__card--photo">
-                <img src="${url(t.src)}" alt="${esc(t.alt)}" loading="eager" width="${t.width}" height="${t.height}">
+                <img src="${url(t.src)}" alt="${esc(t.alt)}" loading="lazy" decoding="async" width="${t.width}" height="${t.height}">
               </li>`;
     }
     if (t.type === 'video') {

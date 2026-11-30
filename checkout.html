@@ -49,6 +49,12 @@
   .done { text-align: center; }
   .done strong { display: block; font-size: 1.15rem; overflow-wrap: anywhere; }
   .link { color: var(--navy); font-weight: 700; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sk { display: block; height: 16px; margin-top: 12px; border-radius: 8px; background: linear-gradient(90deg, #ecebf5 30%, #f8f7fd 50%, #ecebf5 70%) 0 / 300% 100%; animation: sk 1.2s linear infinite; }
+  .sk--pic { width: 90px; height: 90px; border-radius: 12px; margin-top: 0; }
+  .sk--short { width: 55%; }
+  @keyframes sk { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
   @media (max-width: 520px) {
     body { font-size: 15px; }
     h1 { font-size: 1.7rem; }
@@ -64,7 +70,7 @@
   </nav>
   <main>
     <h1>Checkout</h1>
-    <section class="card" id="status" role="status">Loading…</section>
+    <section class="card" id="status" role="status" aria-busy="true"><span class="sr">Loading…</span><i class="sk sk--pic"></i><i class="sk"></i><i class="sk sk--short"></i><i class="sk"></i></section>
 
     <form id="form" hidden novalidate>
       <div style="display:flex;flex-direction:column;gap:14px">
@@ -124,6 +130,7 @@
       var form = $('form'), status = $('status'), qty = $('qty');
       var id = new URLSearchParams(location.search).get('game');
       var shop, product;
+      function limit(ms) { return window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined; }
       // anonymous visit counting for the dashboard (a random id, no personal data)
       function count(step, game) {
         var visitor = '';
@@ -155,7 +162,7 @@
         $('pay').textContent = method === 'paymob' ? 'Continue to payment' : 'Place order';
       }
 
-      fetch('api/shop/products').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (data) {
+      fetch('api/shop/products', { signal: limit(15000) }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (data) {
         shop = data;
         product = data.products.filter(function (p) { return p.id === id; })[0];
         if (!product) return say('This product was not found.', 'See all games', 'games.html');
@@ -212,6 +219,7 @@
         button.disabled = true; error.hidden = true;
         fetch('api/shop/orders', {
           method: 'POST',
+          signal: limit(30000),
           headers: { 'Content-Type': 'application/json', 'x-blissify-shop': '1' },
           body: JSON.stringify({ method: chosen(), items: [{ id: product.id, qty: Number(qty.value) }], customer: customer })
         }).then(function (r) { return r.json().then(function (body) { if (!r.ok) throw new Error(body.error); return body; }); }).then(function (order) {
@@ -229,7 +237,7 @@
           window.scrollTo(0, 0);
         }).catch(function (err) {
           button.disabled = false;
-          error.hidden = false; error.textContent = err.message && err.message !== 'Failed to fetch' ? err.message : 'Could not send the order. Check your connection and try again.';
+          error.hidden = false; error.textContent = err.message && err.message !== 'Failed to fetch' && err.name !== 'TimeoutError' ? err.message : 'Could not send the order. Check your connection and try again.';
         });
       });
     })();

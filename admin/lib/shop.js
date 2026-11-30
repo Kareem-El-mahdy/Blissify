@@ -10,6 +10,7 @@ const INACTIVE = ['cancelled', 'payment_failed', 'expired'];
 const STATUSES = [...ACTIVE, ...INACTIVE];
 const PAY_WINDOW_MS = 60 * 60000;     // an unpaid online order frees its stock after this
 const MAX_QTY = 10;
+const MAX_OPEN_ORDERS = 10;     // unfinished orders one mobile number may place in a day
 const BOUGHT = ['new', 'paid', 'shipped', 'delivered'];   // "new" = confirmed cash on delivery
 const MAX_VISITORS = 20000;   // per counter and day, so the file cannot grow without end
 const KEEP_DAYS = 400;
@@ -306,6 +307,9 @@ function createShop({ root, env = {}, fetchImpl = (...a) => fetch(...a), now = (
     if (!METHODS.includes(method) || !info.methods[method]) throw new ShopError(422, 'Choose a payment method');
     if (!Array.isArray(body.items) || !body.items.length || body.items.length > 20) throw new ShopError(422, 'Your order is empty');
     const customer = customerOf(body.customer);
+    const phone = customer.phone.replace(/^\+?2(?=01)/, '');
+    const open = orders().filter((o) => phoneOf(o) === phone && ['new', 'awaiting_transfer', 'awaiting_payment'].includes(o.status) && now() - Date.parse(o.createdAt) < 86400000);
+    if (open.length >= MAX_OPEN_ORDERS) throw new ShopError(429, 'You already have several orders waiting. Please contact us to add more');
     const levels = stock(), seen = new Set();
     // prices always come from the website's own data, never from the browser
     const items = body.items.map((i) => {
