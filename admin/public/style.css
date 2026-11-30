@@ -161,7 +161,6 @@ body:has(#login:not([hidden])) { background: var(--navy); }
 .login h1 img { width: 150px; height: auto; }
 .error { margin: 0; color: #b42323; }
 #login-fields { display: flex; flex-direction: column; gap: 10px; }
-.demo-note { margin: 0; padding: 10px 18px; background: var(--yellow); color: #1b1750; font-weight: 700; text-align: center; }
 #whoami { color: var(--yellow); font-weight: 700; overflow-wrap: anywhere; }
 
 @media (max-width: 760px) {

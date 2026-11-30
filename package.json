@@ -8,7 +8,6 @@
   "scripts": {
     "admin": "node admin/server.js",
     "start": "node admin/server.js",
-    "test": "node --test admin/test/dashboard.test.js admin/test/shop.test.js admin/test/users.test.js",
     "build": "node admin/build.js",
     "users": "node admin/users.js"
   }

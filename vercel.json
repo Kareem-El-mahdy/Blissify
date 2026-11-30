@@ -3,27 +3,5 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": ".",
-  "rewrites": [
-    {
-      "source": "/admin",
-      "destination": "/admin/public/index.html"
-    },
-    {
-      "source": "/admin/",
-      "destination": "/admin/public/index.html"
-    },
-    {
-      "source": "/Admin",
-      "destination": "/admin/public/index.html"
-    },
-    {
-      "source": "/Admin/",
-      "destination": "/admin/public/index.html"
-    },
-    {
-      "source": "/admin/:file",
-      "destination": "/admin/public/:file"
-    }
-  ]
+  "outputDirectory": "."
 }

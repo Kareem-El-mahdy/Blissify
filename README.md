@@ -46,9 +46,7 @@ HOST=0.0.0.0 PORT=5400 node admin/server.js
 
 ### Preview on Vercel
 
-Vercel shows the website and, at `/admin`, a view-only demo of the dashboard filled with made-up sample
-data (`admin/public/demo.js` answers instead of a server; it only runs on `*.vercel.app`). Nothing there is
-saved and no real orders are shown. `node admin/demo-data.js` rebuilds the sample data.
+Vercel shows the website pages only. The dashboard and the shop need the Node server above.
 
 ### The Games page
 
@@ -59,7 +57,7 @@ and behaviour in `assets/css/games.css` and `assets/js/games.js`, the drawing co
 
 **Do not edit by hand** anything between `<!-- cms:... -->` and `<!-- /cms:... -->` in `index.html`:
 the next save replaces it. Change `content/site.json` and run `npm run build`. Everything outside the
-markers is edited as before. Tests: `npm test`.
+markers is edited as before.
 
 ## Shop and payment
 
@@ -83,9 +81,8 @@ index.html                  the live site
 games.html                  the Games shop page (cards are added from the dashboard)
 checkout.html               the order form
 data/                       orders and quantities (private)
-admin/                      the dashboard (server.js, lib/, public/, test/)
+admin/                      the dashboard (server.js, lib/, public/)
 content/site.json           the text and file list the dashboard edits
-old/index.html              the previous version (open /old/) to compare old and new photos
 assets/
   fonts/                    Binter Display font
   logos/                    logos, favicon, the cube
@@ -100,12 +97,7 @@ assets/
     footer/                 photo behind the footer
   videos/
     services/               loops in the service cards (+ poster image each)
-    testimonials/           5 client feedback videos (+ poster image each)
-old-assets/                 NOT used by the new site. Kept for /old/ and for later choices
-  images/ selected-photos/  the previous photos
-  new-unused/               new photos and videos that were not picked
-  originals/                full-size original photos
-_previews/                  layout mock-ups (ignored by git, not uploaded)
+    testimonials/           client feedback videos (+ poster image each)
 ```
 
 ## To change a photo

@@ -243,7 +243,7 @@ function createServer({ root = path.resolve(__dirname, '..'), env = {}, fetchImp
     let base, rel;
     if (p.startsWith('/admin/')) { base = path.join(__dirname, 'public'); rel = p.slice(7); }
     else {
-      if (!/^\/(index\.html|games\.html|checkout\.html|old\/index\.html|(assets|old-assets)\/.+)$/.test(p)) throw new HttpError(404, 'Not found');
+      if (!/^\/(index\.html|games\.html|checkout\.html|assets\/.+)$/.test(p)) throw new HttpError(404, 'Not found');
       base = root; rel = p.slice(1);
     }
     if (rel.includes('\0') || rel.split(/[\\/]/).some((part) => part === '..' || part.startsWith('.'))) throw new HttpError(404, 'Not found');

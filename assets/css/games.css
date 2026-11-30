@@ -95,7 +95,7 @@
   .show { --p: min(.2564vw, .125vh, 1.4px); --p: min(.2564vw, .125svh, 1.4px); --x: calc((100vw - 390 * var(--p)) / 2); height: auto; min-height: 0; display: flex; flex-direction: column; overflow: visible; overflow-x: clip; padding-bottom: 8px; }
 
   /* the circle: comes out of the left edge, ends at 212 across and 350 down */
-  .show-disc { left: calc(-132 * var(--p)); top: calc(6 * var(--p) - var(--x)); width: calc(344 * var(--p) + var(--x)); height: calc(344 * var(--p) + var(--x)); }
+  .show-disc { left: calc(-132 * var(--p)); top: calc(6 * var(--p) - 2 * var(--x)); width: calc(344 * var(--p) + 2 * var(--x)); height: calc(344 * var(--p) + 2 * var(--x)); }
   /* here the whole width of the circle shows, so the new colour goes all the way round */
   .show-disc.go { animation-name: sweep-all; }
   /* the game inside it */
