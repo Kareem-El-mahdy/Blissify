@@ -118,10 +118,10 @@
   .game__cost del { font-size: calc(13 * var(--p)); }
   .game__cost .show-off { font-size: calc(10 * var(--p)); padding: 0 9px; }
   /* beside the circle: label, name, "blissify Games" */
-  .game__label, .game h2, .show-title { position: absolute; left: calc(var(--x) + 226 * var(--p)); right: 8px; text-align: left; }
-  .game__label { top: calc(98 * var(--p)); right: auto; margin: 0; padding: 0 calc(10 * var(--p)); font-size: calc(10.5 * var(--p)); line-height: 1.9; white-space: nowrap; }
-  .game h2 { top: calc(124 * var(--p)); margin: 0; font-size: calc(34 * var(--p)); line-height: 1.1; text-wrap: balance; }
-  .show-title { top: calc(212 * var(--p)); padding: 0; font-size: calc(15 * var(--p)); color: var(--yellow); }
+  .game__label, .game h2, .show-title { position: absolute; left: calc(var(--x) + 217 * var(--p)); right: 8px; text-align: left; }
+  .game__label { top: calc(128 * var(--p)); right: auto; margin: 0; padding: 0 calc(10 * var(--p)); font-size: calc(10.5 * var(--p)); line-height: 1.9; white-space: nowrap; }
+  .game h2 { top: calc(155 * var(--p)); right: 0; margin: 0; font-size: calc(25.5 * var(--p)); line-height: 1.2; white-space: nowrap; }
+  .show-title { top: calc(192 * var(--p)); padding: 0; font-size: calc(15 * var(--p)); color: var(--yellow); }
 
   /* underneath */
   .game__info { position: static; display: flex; padding: calc(372 * var(--p)) 24px 0; }
