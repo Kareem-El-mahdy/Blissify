@@ -95,7 +95,7 @@
   .show { --p: min(.2564vw, .125vh, 1.4px); --p: min(.2564vw, .125svh, 1.4px); --x: calc((100vw - 390 * var(--p)) / 2); height: auto; min-height: 0; display: flex; flex-direction: column; overflow: visible; overflow-x: clip; padding-bottom: 8px; }
 
   /* the circle: comes out of the left edge, ends at 212 across and 350 down */
-  .show-disc { left: calc(-132 * var(--p)); top: calc(6 * var(--p) - 2 * var(--x)); width: calc(344 * var(--p) + 2 * var(--x)); height: calc(344 * var(--p) + 2 * var(--x)); }
+  .show-disc { left: calc(-132 * var(--p)); top: calc(6 * var(--p) - var(--x)); width: calc(344 * var(--p) + var(--x)); height: calc(344 * var(--p) + var(--x)); }
   /* here the whole width of the circle shows, so the new colour goes all the way round */
   .show-disc.go { animation-name: sweep-all; }
   /* the game inside it */
@@ -127,6 +127,10 @@
   .dock button { font-size: calc(12 * var(--p)); gap: 3px; }
   .mini { width: calc(66 * var(--p)); }
   .show .empty { position: static; margin: 40px 0 60px; }
+}
+/* tablets: the circle is stretched sideways instead of growing, so it ends where it should and never covers the name */
+@media (min-width: 601px) and (max-width: 860px), (min-width: 601px) and (orientation: portrait) {
+  .show-disc { top: calc(6 * var(--p)); height: calc(344 * var(--p)); border-radius: 999px; }
 }
 /* short phones: a shorter description, so the order button and the games stay on the first screen */
 @media (max-width: 860px) and (max-height: 740px), (orientation: portrait) and (max-height: 740px) {
