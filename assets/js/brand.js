@@ -2,7 +2,7 @@
    Email addresses and web addresses stay as text. The logo takes the colour of the text around it. */
 (function () {
   'use strict';
-  var mask = 'url("assets/logos/Main.png") center / contain no-repeat';
+  var mask = 'url("assets/logos/Main.webp") center / contain no-repeat';
   if (!window.CSS || !(CSS.supports('mask-image', 'url("a.png")') || CSS.supports('-webkit-mask-image', 'url("a.png")'))) return;
 
   var style = document.createElement('style');

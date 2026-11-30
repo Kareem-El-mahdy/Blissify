@@ -20,7 +20,7 @@ async function setup(t, { env = ENV, paymob, settings = { deliveryFee: 50, insta
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blissify-shop-'));
   for (const f of ['index.html', 'games.html', 'checkout.html', 'assets', 'content']) fs.cpSync(path.join(SITE, f), path.join(root, f), { recursive: true, filter: (s) => !s.includes('backups') });
   const data = JSON.parse(fs.readFileSync(path.join(root, 'content', 'site.json'), 'utf8'));
-  data.games = [{ id: 'game-one', name: 'Team Box', description: '', price: 199.5, oldPrice: null, images: [{ src: 'assets/logos/Main.png', width: 100, height: 40 }] }];
+  data.games = [{ id: 'game-one', name: 'Team Box', description: '', price: 199.5, oldPrice: null, images: [{ src: 'assets/logos/Main.webp', width: 100, height: 40 }] }];
   data.shop = settings;
   fs.writeFileSync(path.join(root, 'content', 'site.json'), JSON.stringify(data, null, 2) + '\n');
   const calls = [];

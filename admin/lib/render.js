@@ -87,7 +87,7 @@ function footerServices(content) {
 function courses(content) {
   return content.academy.courses.map((c, i) => {
     const deco = i === 0 ? '<span class="acad__deco acad__deco--smile" aria-hidden="true"></span>'
-      : i === 3 ? '<span class="acad__deco acad__deco--eyes" aria-hidden="true"><img src="assets/logos/smile.png" alt=""></span>' : '';
+      : i === 3 ? '<span class="acad__deco acad__deco--eyes" aria-hidden="true"><img src="assets/logos/smile.webp" alt=""></span>' : '';
     return `<div class="acad__step">${deco}<article class="acad__course" aria-labelledby="acad-course-${i + 1}"><span class="acad__num">${i + 1}</span><h3 id="acad-course-${i + 1}">${esc(c.title)}</h3><p>${esc(c.description)}</p><a class="acad__book acad__course-book" href="${esc(c.link)}" target="_blank" rel="noopener" data-academy-course="${esc(c.title)}" aria-label="Book ${esc(c.title)}">Book Now</a></article><span class="acad__node" aria-hidden="true"></span></div>`;
   }).join('\n');
 }

@@ -80,19 +80,13 @@
 .on .deck.turned .box { transform: translateY(24cqw) scale(.5); opacity: 0; transition-delay: .2s; }
 .on .deck.turned .card[data-i="4"] { z-index: 3; transform: translateY(18cqw) scale(1.6); transition-delay: .45s; }
 
-/* ---------- The Last 7: the lid folds back and the value cards rise out of the box ---------- */
-.ground { position: absolute; left: 27cqw; top: 82cqw; width: 48cqw; height: 9cqw; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .4), transparent); transition: transform .8s .2s cubic-bezier(.2, .9, .25, 1.05); }
-.pbox { position: absolute; left: 31cqw; top: 17cqw; width: 40cqw; aspect-ratio: 300 / 550; cursor: pointer; transition: transform .8s .2s cubic-bezier(.2, .9, .25, 1.05); filter: drop-shadow(1.2cqw 1.8cqw 2cqw rgba(0, 0, 0, .35)); }
-.pbox > img:not(.v) { position: absolute; inset: 0; width: 100%; height: 100%; }
-.olid { z-index: 1; opacity: 0; transform-origin: 50% 42.5%; transform: perspective(120cqw) rotateX(-105deg); transition: transform .9s .5s cubic-bezier(.3, .8, .25, 1.15), opacity .2s .45s; }
-.obody { z-index: 3; opacity: 0; transition: opacity .3s .35s; }
-.shut { z-index: 4; transition: opacity .3s .35s; }
-.pbox .v { position: absolute; z-index: 2; display: block; width: 59%; left: 27%; top: 46%; border-radius: 1cqw; box-shadow: 0 .4cqw 1.4cqw rgba(0, 0, 0, .35); transform-origin: 50% 100%; transform: translateY(18%) scale(.9); opacity: 0; transition: transform .8s cubic-bezier(.2, .9, .25, 1.05), opacity .15s; transition-delay: calc(var(--d) + 1.15s); }
-.on .pbox, .on .ground { transform: translateY(5cqw); }
-.on .olid { opacity: 1; transform: perspective(120cqw) rotateX(0deg); }
-.on .obody { opacity: 1; }
-.on .shut { opacity: 0; pointer-events: none; }
-.on .pbox .v { opacity: 1; transform: translateY(-97%) rotate(var(--fan)); }
+/* ---------- The Last 7: the closed box comes down, then the value cards fan out on both sides ---------- */
+.ground { position: absolute; left: 26cqw; top: 76cqw; width: 50cqw; height: 9cqw; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .4), transparent); transition: transform .8s .15s cubic-bezier(.2, .9, .25, 1.05); }
+.pbox { position: absolute; z-index: 2; left: 24cqw; top: -4.7cqw; width: 46cqw; aspect-ratio: 300 / 550; pointer-events: none; transition: transform .8s .15s cubic-bezier(.2, .9, .25, 1.1); filter: drop-shadow(1.2cqw 1.8cqw 2cqw rgba(0, 0, 0, .35)); }
+.pbox .shut { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; cursor: pointer; }
+.scene > .v { position: absolute; z-index: 1; display: block; width: 30cqw; left: 35cqw; top: 41cqw; border-radius: 1.4cqw; box-shadow: 0 .4cqw 1.4cqw rgba(0, 0, 0, .35); transform-origin: 50% 100%; opacity: 0; transition: transform .75s cubic-bezier(.2, .9, .25, 1.15), opacity .15s; transition-delay: calc(var(--d) + .8s); }
+.on .pbox, .on .ground { transform: translateY(6cqw); }
+.scene.on > .v { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--a)); }
 
 /* ---------- phones and tall screens ---------- */
 /* The circle and the name sit side by side, everything else is underneath.
@@ -106,8 +100,6 @@
   .show-disc.go { animation-name: sweep-all; }
   /* the game inside it */
   .stage { left: calc(var(--x) - 14 * var(--p)); top: calc(22 * var(--p)); width: calc(232 * var(--p)); height: calc(232 * var(--p)); }
-  .pbox { left: 29cqw; top: 9cqw; width: 44cqw; }
-  .ground { top: 85cqw; }
 
   .game.active { display: block; }
   .show.is-swapping .game__info { transform: none; }

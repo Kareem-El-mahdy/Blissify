@@ -8,204 +8,240 @@
   ],
   "partners": [
     {
-      "src": "assets/partners/partner-01.png",
+      "src": "assets/partners/partner-01.webp",
       "name": "COA Holding Company"
     },
     {
-      "src": "assets/partners/partner-02.png",
+      "src": "assets/partners/partner-02.webp",
       "name": "Beyond Insurance Brokerage"
     },
     {
-      "src": "assets/partners/partner-03.png",
+      "src": "assets/partners/partner-03.webp",
       "name": "Accepted Deviation"
     },
     {
-      "src": "assets/partners/partner-04.png",
+      "src": "assets/partners/partner-04.webp",
       "name": "WiselyInsure"
     },
     {
-      "src": "assets/partners/partner-05.png",
+      "src": "assets/partners/partner-05.webp",
       "name": "Mär"
     },
     {
-      "src": "assets/partners/partner-06.png",
+      "src": "assets/partners/partner-06.webp",
       "name": "Mint"
     },
     {
-      "src": "assets/partners/partner-07.png",
+      "src": "assets/partners/partner-07.webp",
       "name": "TMS"
     },
     {
-      "src": "assets/partners/partner-08.png",
+      "src": "assets/partners/partner-08.webp",
       "name": "Fahim"
     },
     {
-      "src": "assets/partners/partner-09.png",
+      "src": "assets/partners/partner-09.webp",
       "name": "Construction"
     },
     {
-      "src": "assets/partners/partner-10.png",
+      "src": "assets/partners/partner-10.webp",
       "name": "DCarbon Global"
     },
     {
-      "src": "assets/partners/partner-11.png",
+      "src": "assets/partners/partner-11.webp",
       "name": "Carina"
     },
     {
-      "src": "assets/partners/partner-12.png",
+      "src": "assets/partners/partner-12.webp",
       "name": "MWG Advertising Agency"
     },
     {
-      "src": "assets/partners/partner-13.png",
+      "src": "assets/partners/partner-13.webp",
       "name": "Rawa"
     },
     {
-      "src": "assets/partners/partner-14.png",
+      "src": "assets/partners/partner-14.webp",
       "name": "TSME Technology Strategies"
     },
     {
-      "src": "assets/partners/partner-15.png",
+      "src": "assets/partners/partner-15.webp",
       "name": "KONE"
     },
     {
-      "src": "assets/partners/partner-16.png",
+      "src": "assets/partners/partner-16.webp",
       "name": "Mrsool"
     },
     {
-      "src": "assets/partners/partner-17.png",
+      "src": "assets/partners/partner-17.webp",
       "name": "Tricom Controls"
     },
     {
-      "src": "assets/partners/partner-18.png",
+      "src": "assets/partners/partner-18.webp",
       "name": "ant"
     },
     {
-      "src": "assets/partners/partner-19.png",
+      "src": "assets/partners/partner-19.webp",
       "name": "BE Telecom"
     },
     {
-      "src": "assets/partners/partner-20.png",
+      "src": "assets/partners/partner-20.webp",
       "name": "Heallo Care"
     },
     {
-      "src": "assets/partners/partner-21.png",
+      "src": "assets/partners/partner-21.webp",
       "name": "Partner logo"
     },
     {
-      "src": "assets/partners/partner-22.png",
+      "src": "assets/partners/partner-22.webp",
       "name": "Maqam Cosmetics"
     },
     {
-      "src": "assets/partners/partner-23.png",
+      "src": "assets/partners/partner-23.webp",
       "name": "Interior Zone Academy"
     },
     {
-      "src": "assets/partners/partner-24.png",
+      "src": "assets/partners/partner-24.webp",
       "name": "Tatbeek Digital Transformation"
     },
     {
-      "src": "assets/partners/partner-25.png",
+      "src": "assets/partners/partner-25.webp",
       "name": "WFRLEY"
     },
     {
-      "src": "assets/partners/partner-26.png",
+      "src": "assets/partners/partner-26.webp",
       "name": "Tech-Hub"
     },
     {
-      "src": "assets/partners/partner-27.png",
+      "src": "assets/partners/partner-27.webp",
       "name": "Hagras Group"
     },
     {
-      "src": "assets/partners/partner-28.png",
+      "src": "assets/partners/partner-28.webp",
       "name": "Furvive"
     },
     {
-      "src": "assets/partners/partner-29.png",
+      "src": "assets/partners/partner-29.webp",
       "name": "SubsBase"
     },
     {
-      "src": "assets/partners/partner-30.png",
+      "src": "assets/partners/partner-30.webp",
       "name": "Ministry of Communications and Information Technology"
     },
     {
-      "src": "assets/partners/partner-31.png",
+      "src": "assets/partners/partner-31.webp",
       "name": "AAST Entrepreneurship Center"
     },
     {
-      "src": "assets/partners/partner-32.png",
+      "src": "assets/partners/partner-32.webp",
       "name": "Vitrine Furniture"
     },
     {
-      "src": "assets/partners/partner-33.png",
+      "src": "assets/partners/partner-33.webp",
       "name": "Wisely Wellness"
     },
     {
-      "src": "assets/partners/partner-34.png",
+      "src": "assets/partners/partner-34.webp",
       "name": "evRAID"
     },
     {
-      "src": "assets/partners/partner-35.png",
+      "src": "assets/partners/partner-35.webp",
       "name": "FlakeTech"
     },
     {
-      "src": "assets/partners/partner-36.png",
+      "src": "assets/partners/partner-36.webp",
       "name": "iFIT"
     },
     {
-      "src": "assets/partners/partner-37.png",
+      "src": "assets/partners/partner-37.webp",
       "name": "DataScience"
     },
     {
-      "src": "assets/partners/partner-38.png",
+      "src": "assets/partners/partner-38.webp",
       "name": "DOTS"
     },
     {
-      "src": "assets/partners/partner-39.png",
+      "src": "assets/partners/partner-39.webp",
       "name": "TMG Online Sales Branch"
     },
     {
-      "src": "assets/partners/partner-40.png",
+      "src": "assets/partners/partner-40.webp",
       "name": "Guide Academy"
     },
     {
-      "src": "assets/partners/partner-41.png",
+      "src": "assets/partners/partner-41.webp",
       "name": "Adsero"
     },
     {
-      "src": "assets/partners/partner-42.png",
+      "src": "assets/partners/partner-42.webp",
       "name": "SkyLife"
     },
     {
-      "src": "assets/partners/partner-43.png",
+      "src": "assets/partners/partner-43.webp",
       "name": "Petsoffice"
     },
     {
-      "src": "assets/partners/partner-44.png",
+      "src": "assets/partners/partner-44.webp",
       "name": "Nouvelage Aesthetic Clinics"
     },
     {
-      "src": "assets/partners/partner-45.png",
+      "src": "assets/partners/partner-45.webp",
       "name": "Speakol"
     },
     {
-      "src": "assets/partners/partner-46.png",
+      "src": "assets/partners/partner-46.webp",
       "name": "Banque du Caire"
     },
     {
-      "src": "assets/partners/partner-47.png",
+      "src": "assets/partners/partner-47.webp",
       "name": "Malabisy"
     },
     {
-      "src": "assets/partners/partner-48.png",
+      "src": "assets/partners/partner-48.webp",
       "name": "Career180"
     },
     {
-      "src": "assets/partners/partner-49.png",
+      "src": "assets/partners/partner-49.webp",
       "name": "ACTA"
     },
     {
-      "src": "assets/uploads/partners/20261127233318-509731e9.png",
+      "src": "assets/uploads/partners/20261127233318-509731e9.webp",
       "name": "Company Profile"
+    },
+    {
+      "src": "assets/partners/diethub.webp",
+      "name": "DietHub"
+    },
+    {
+      "src": "assets/partners/alx.webp",
+      "name": "ALX"
+    },
+    {
+      "src": "assets/partners/loginhr.webp",
+      "name": "LoginHR"
+    },
+    {
+      "src": "assets/partners/nexora.webp",
+      "name": "Nexora"
+    },
+    {
+      "src": "assets/partners/low-calories.webp",
+      "name": "Low Calories"
+    },
+    {
+      "src": "assets/partners/real-nutrition.webp",
+      "name": "Real Nutrition"
+    },
+    {
+      "src": "assets/partners/kaimen.webp",
+      "name": "Kaimen"
+    },
+    {
+      "src": "assets/partners/real.webp",
+      "name": "Real"
+    },
+    {
+      "src": "assets/partners/nestle.webp",
+      "name": "Nestlé"
     }
   ],
   "academy": {
@@ -262,13 +298,6 @@
       "height": 1280
     },
     {
-      "type": "photo",
-      "src": "assets/photos/testimonials/nestle-certificate.webp",
-      "alt": "blissify Great Place to Work certification",
-      "width": 720,
-      "height": 1280
-    },
-    {
       "type": "quote",
       "text": "I recently had the pleasure working with blissify for HR consulting and I couldn’t be more satisfied with their services. Amany Helmy provided exceptional support and handled my team with the utmost care and professionalism. Her expertise and personalized approach made a positive impact on our operations. I highly recommend blissify and Amany Helmy to any organization looking for HR consulting services.",
       "name": "Abdlerahman gazea",
@@ -279,8 +308,8 @@
       "type": "video",
       "src": "assets/videos/testimonials/feedback-1.mp4",
       "poster": "assets/videos/testimonials/feedback-1-poster.webp",
-      "width": 1080,
-      "height": 1920
+      "width": 720,
+      "height": 1280
     },
     {
       "type": "quote",
@@ -293,8 +322,8 @@
       "type": "video",
       "src": "assets/videos/testimonials/feedback-2.mp4",
       "poster": "assets/videos/testimonials/feedback-2-poster.webp",
-      "width": 1080,
-      "height": 1920
+      "width": 720,
+      "height": 1280
     },
     {
       "type": "quote",
@@ -302,6 +331,13 @@
       "name": "Mariam Selim",
       "role": "Senior Project Coordinator",
       "size": "m"
+    },
+    {
+      "type": "video",
+      "src": "assets/videos/testimonials/feedback-3.mp4",
+      "poster": "assets/videos/testimonials/feedback-3-poster.webp",
+      "width": 720,
+      "height": 1280
     },
     {
       "type": "quote",
@@ -312,10 +348,10 @@
     },
     {
       "type": "video",
-      "src": "assets/videos/testimonials/feedback-3.mp4",
-      "poster": "assets/videos/testimonials/feedback-3-poster.webp",
-      "width": 1080,
-      "height": 1920
+      "src": "assets/videos/testimonials/feedback-4.mp4",
+      "poster": "assets/videos/testimonials/feedback-4-poster.webp",
+      "width": 720,
+      "height": 1280
     },
     {
       "type": "quote",
@@ -326,10 +362,10 @@
     },
     {
       "type": "video",
-      "src": "assets/videos/testimonials/feedback-4.mp4",
-      "poster": "assets/videos/testimonials/feedback-4-poster.webp",
-      "width": 1080,
-      "height": 1920
+      "src": "assets/videos/testimonials/feedback-5.mp4",
+      "poster": "assets/videos/testimonials/feedback-5-poster.webp",
+      "width": 720,
+      "height": 1280
     },
     {
       "type": "quote",
@@ -337,6 +373,13 @@
       "name": "Amr Chahin",
       "role": "Africa Sourcing Manager",
       "size": "m"
+    },
+    {
+      "type": "photo",
+      "src": "assets/photos/testimonials/nestle-certificate.webp",
+      "alt": "blissify Great Place to Work certification",
+      "width": 720,
+      "height": 1280
     },
     {
       "type": "quote",
@@ -347,10 +390,10 @@
     },
     {
       "type": "video",
-      "src": "assets/videos/testimonials/feedback-5.mp4",
-      "poster": "assets/videos/testimonials/feedback-5-poster.webp",
-      "width": 1080,
-      "height": 1920
+      "src": "assets/videos/testimonials/acta-employee.mp4",
+      "poster": "assets/videos/testimonials/acta-employee-poster.webp",
+      "width": 720,
+      "height": 1280
     },
     {
       "type": "quote",
@@ -479,8 +522,8 @@
       "id": "game-double",
       "name": "Double Game",
       "description": "Two games in one box! Question side up: pull a card, answer it, and find out who your teammates really are. Card side up: shuffle and play your favourite card game.",
-      "price": 250,
-      "oldPrice": 320,
+      "price": 150,
+      "oldPrice": null,
       "animation": "double",
       "colour": "red",
       "label": "For engagement",
@@ -488,27 +531,27 @@
       "questions": "",
       "images": [
         {
-          "src": "assets/games/double/photo-1.jpg",
+          "src": "assets/games/double/photo-1.webp",
           "width": 800,
           "height": 800
         },
         {
-          "src": "assets/games/double/photo-2.jpg",
+          "src": "assets/games/double/photo-2.webp",
           "width": 900,
           "height": 900
         },
         {
-          "src": "assets/games/double/photo-3.jpg",
+          "src": "assets/games/double/photo-3.webp",
           "width": 800,
           "height": 800
         },
         {
-          "src": "assets/games/double/photo-4.jpg",
+          "src": "assets/games/double/photo-4.webp",
           "width": 800,
           "height": 800
         },
         {
-          "src": "assets/games/double/photo-5.jpg",
+          "src": "assets/games/double/photo-5.webp",
           "width": 800,
           "height": 800
         }
@@ -518,8 +561,8 @@
       "id": "game-last7",
       "name": "The Last 7",
       "description": "Everything matters… until you can only keep seven! Your team picks values, debates (nicely), protects favourites with influence tokens, and walks out agreeing on what really counts.",
-      "price": 450,
-      "oldPrice": 550,
+      "price": 700,
+      "oldPrice": null,
       "animation": "last7",
       "colour": "yellow",
       "label": "",
@@ -527,27 +570,27 @@
       "questions": "",
       "images": [
         {
-          "src": "assets/games/last7/photo-1.jpg",
+          "src": "assets/games/last7/photo-1.webp",
           "width": 720,
           "height": 720
         },
         {
-          "src": "assets/games/last7/photo-2.jpg",
+          "src": "assets/games/last7/photo-2.webp",
           "width": 720,
           "height": 720
         },
         {
-          "src": "assets/games/last7/photo-3.jpg",
+          "src": "assets/games/last7/photo-3.webp",
           "width": 720,
           "height": 720
         },
         {
-          "src": "assets/games/last7/photo-4.jpg",
+          "src": "assets/games/last7/photo-4.webp",
           "width": 720,
           "height": 720
         },
         {
-          "src": "assets/games/last7/photo-5.jpg",
+          "src": "assets/games/last7/photo-5.webp",
           "width": 720,
           "height": 720
         }

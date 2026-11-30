@@ -25,7 +25,7 @@ function face(rank, kind, paper) {
 }
 const FACES = [
   ...[['2', 'spade', RED], ['4', 'club', NAVY], ['5', 'heart', WHITE], ['7', 'spade', RED], ['10', 'club', NAVY], ['JOKER', '', WHITE], ['Q', 'spade', RED], ['A', 'dice', YELLOW]].map((c) => face(...c)),
-  '<img src="assets/games/double/ace.jpg" alt="" loading="lazy">',
+  '<img src="assets/games/double/ace.webp" alt="" loading="lazy">',
 ];
 // the question side of a card, drawn so the writing stays sharp
 const BACK = '<svg viewBox="0 0 600 848" aria-hidden="true"><rect width="600" height="848" fill="#17163b"/><circle cx="-12" cy="-8" r="268" fill="#e8483f"/><circle cx="628" cy="880" r="316" fill="#f8c40c"/><path fill="#f4f1ea" d="M-4 121L222 78V348C262 292 322 262 394 262C512 262 598 350 598 470C598 636 460 782 292 782C240 782 198 770 160 750C118 728 96 740 54 776L50 330C48 244 30 180 -4 121Z"/><path fill="#17163b" d="M161 537H478C478 625 407 692 320 692C232 692 161 625 161 537Z"/></svg>';
@@ -43,7 +43,7 @@ const VALUES = ['citizen', 'safety', 'how-to', 'boldness', 'tokens', 'excellence
 const SCENES = {
   double: {
     label: 'Double Game: cards that turn to their questions',
-    mini: '<img src="assets/games/double/box.jpg" alt="">',
+    mini: '<img src="assets/games/double/box.webp" alt="">',
     make(game, esc) {
       const asked = String(game.questions || '').split('\n').map((q) => q.trim()).filter(Boolean);
       const questions = asked.length ? asked : QUESTIONS;
@@ -51,15 +51,19 @@ const SCENES = {
         const t = i / (FACES.length - 1);
         return `<div class="card" data-i="${i}" style="--f:${i * 70}ms;--fan:${(-44 + t * 88).toFixed(1)}deg;--d:${i * 45}ms"><span class="inner"><span class="cf">${front}</span><span class="cb">${BACK}<p dir="auto">${esc(questions[i % questions.length])}</p></span></span></div>`;
       }).join('');
-      return `<div class="deck" data-questions="${esc(JSON.stringify(questions))}">${cards}<img class="box" src="assets/games/double/box.jpg" alt="${esc(game.name)}"></div>`;
+      return `<div class="deck" data-questions="${esc(JSON.stringify(questions))}">${cards}<img class="box" src="assets/games/double/box.webp" alt="${esc(game.name)}"></div>`;
     },
   },
   last7: {
-    label: 'The Last 7: the box opens and the value cards rise',
+    label: 'The Last 7: the box comes down and the value cards fan out on both sides',
     mini: '<img class="shutmini" src="assets/games/last7/box-closed.webp" alt="">',
     make(game, esc) {
-      const cards = VALUES.map((name, i) => `<img class="v" src="assets/games/last7/card-${name}.jpg" alt="" loading="lazy" style="--fan:${(-48 + i * 16).toFixed(1)}deg;--d:${i * 60}ms">`).join('');
-      return `<div class="ground"></div><div class="pbox"><img class="olid" src="assets/games/last7/box-lid.webp" alt="">${cards}<img class="obody" src="assets/games/last7/box-open.webp" alt=""><img class="shut" src="assets/games/last7/box-closed.webp" alt="${esc(game.name)}"></div>`;
+      // k runs from -3 (far left) to 3 (far right): how far each card slides out, how high and how much it leans
+      const cards = VALUES.map((name, i) => {
+        const k = i - 3;
+        return `<img class="v" src="assets/games/last7/card-${name}.webp" alt="" loading="lazy" style="--x:${k * 6.8}cqw;--y:${-24 + Math.abs(k) * 3}cqw;--a:${k * 13}deg;--d:${Math.abs(k) * 70}ms">`;
+      }).join('');
+      return `<div class="ground"></div>${cards}<div class="pbox"><img class="shut" src="assets/games/last7/box-closed.webp" alt="${esc(game.name)}"></div>`;
     },
   },
 };

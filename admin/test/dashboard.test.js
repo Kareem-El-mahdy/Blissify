@@ -31,7 +31,7 @@ test('the page matches content/site.json (saving without changes changes nothing
   assert.equal(lines(applyGames(shop, validate(readData(SITE), SITE))), shop);
 });
 
-const game = (extra = {}) => ({ id: 'game-one', name: 'Team Box', description: 'Line one\nLine two', price: 400, oldPrice: 500, images: [{ src: 'assets/logos/Main.png', width: 100, height: 40 }], ...extra });
+const game = (extra = {}) => ({ id: 'game-one', name: 'Team Box', description: 'Line one\nLine two', price: 400, oldPrice: 500, images: [{ src: 'assets/logos/Main.webp', width: 100, height: 40 }], ...extra });
 const shopPage = () => fs.readFileSync(path.join(SITE, 'games.html'), 'utf8');
 
 test('games: discount, prices and order link', () => {
@@ -157,7 +157,7 @@ test('only the website and the dashboard are served', async (t) => {
   const root = copySite();
   const { server, call } = await start({ root });
   t.after(() => { server.close(); fs.rmSync(root, { recursive: true, force: true }); });
-  for (const ok of ['/', '/index.html', '/admin/', '/admin/app.js', '/assets/logos/Main.png']) assert.equal((await call('GET', ok)).status, 200, ok);
+  for (const ok of ['/', '/index.html', '/admin/', '/admin/app.js', '/assets/logos/Main.webp']) assert.equal((await call('GET', ok)).status, 200, ok);
   for (const no of ['/content/site.json', '/admin/server.js', '/admin/lib/schema.js', '/admin/..%2fserver.js', '/assets/..%2fcontent/site.json', '/assets/%2e%2e/content/site.json', '/.git/config', '/package.json', '/assets']) {
     assert.equal((await call('GET', no)).status, 404, no);
   }
@@ -192,7 +192,7 @@ test('uploads are checked', async (t) => {
   const root = copySite();
   const { server, call } = await start({ root });
   t.after(() => { server.close(); fs.rmSync(root, { recursive: true, force: true }); });
-  const png = fs.readFileSync(path.join(root, 'assets/logos/Main.png'));
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
   const good = await call('POST', '/api/upload?kind=partners&ext=png', { body: png, headers: mine });
   assert.equal(good.status, 200);
   assert.match(good.json.path, /^assets\/uploads\/partners\/[0-9a-f-]+\.png$/);

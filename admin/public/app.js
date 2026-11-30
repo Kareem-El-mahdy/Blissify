@@ -192,7 +192,7 @@
         d.close();
         if (result) {
           await work('Uploading the logo…', async () => {
-            const src = await upload('partners', await toBlob(result, 'image/png'), 'png');
+            const src = await upload('partners', await toBlob(result, 'image/webp', 0.92), 'webp');
             state.content.partners.push({ src, name });
             changed(); render();
           });
