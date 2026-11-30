@@ -241,11 +241,25 @@
   },
   "testimonials": [
     {
+      "type": "video",
+      "src": "assets/videos/testimonials/salah-fatma.mp4",
+      "poster": "assets/videos/testimonials/salah-fatma-poster.webp",
+      "width": 720,
+      "height": 1280
+    },
+    {
       "type": "quote",
       "text": "Dear blissify Team, I wanted to extend our heartfelt thanks for the exceptional team-building event you organized. It was a truly memorable experience that brought our team closer together and improved our collaboration skills.",
       "name": "Mohamed Mostafa",
       "role": "CEO of Wafrley",
       "size": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/videos/testimonials/tmg.mp4",
+      "poster": "assets/videos/testimonials/tmg-poster.webp",
+      "width": 720,
+      "height": 1280
     },
     {
       "type": "photo",

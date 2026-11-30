@@ -9379,12 +9379,18 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
       /* photo cards are 3:4, whatever the photo or video inside is (tall phone videos would stretch the row) */
       .tst__card--photo { position: relative; aspect-ratio: 3 / 4; background: rgba(27, 24, 81, .12); }
       .tst__card--video video { object-position: 50% 30%; background: #1b1851; }
-      .tst__sound {
-        position: absolute; right: 10px; bottom: 10px; z-index: 2;
-        width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%;
-        background: rgba(27, 24, 81, .72); color: #fff; font-size: 20px; line-height: 42px;
-        text-align: center; cursor: pointer; backdrop-filter: blur(4px);
+      .tst__card--video { cursor: pointer; }
+      .tst__play {
+        position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%);
+        width: 64px; height: 64px; padding: 0 0 0 5px; border: 0; border-radius: 50%;
+        background: rgba(27, 24, 81, .72); color: #fff; font-size: 24px; line-height: 64px;
+        text-align: center; cursor: pointer; backdrop-filter: blur(4px); transition: transform .2s, background .2s;
       }
+      .tst__card--video:hover .tst__play { transform: translate(-50%, -50%) scale(1.12); background: #FFC70A; color: #1b1851; }
+      .vbox { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(10, 8, 34, .9); cursor: pointer; }
+      .vbox[hidden] { display: none; }
+      .vbox video { display: block; width: auto; height: auto; max-width: 100%; max-height: 88vh; max-height: 88svh; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; box-shadow: 0 24px 60px rgba(0, 0, 0, .55); cursor: auto; }
+      .vbox__close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #FFC70A; color: #1b1851; font: 700 26px/44px "Segoe UI", sans-serif; cursor: pointer; }
       .tst__card--photo img,
       .tst__card--photo video {
         position: absolute; inset: 0;
@@ -9483,6 +9489,10 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
       <h2 class="tst__title">So, What Did <span>They</span> say?</h2>
 
       <ul class="tst__track" id="tst-track" tabindex="0" aria-label="What our clients said"><!-- cms:testimonials -->
+              <li class="tst__card tst__card--photo tst__card--video">
+                <video src="assets/videos/testimonials/salah-fatma.mp4" poster="assets/videos/testimonials/salah-fatma-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 1" width="720" height="1280"></video>
+                <button class="tst__play" type="button" aria-label="Watch client feedback video 1">&#9654;</button>
+              </li>
               <li class="tst__card tst__card--quote">
                 <span class="tst__mark" aria-hidden="true">&ldquo;</span>
                 <blockquote class="tst__quote">Dear blissify Team, I wanted to extend our heartfelt thanks for the exceptional team-building event you organized. It was a truly memorable experience that brought our team closer together and improved our collaboration skills.</blockquote>
@@ -9493,6 +9503,10 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
                   </p>
                   <span class="tst__mark tst__mark--end" aria-hidden="true">&rdquo;</span>
                 </div>
+              </li>
+              <li class="tst__card tst__card--photo tst__card--video">
+                <video src="assets/videos/testimonials/tmg.mp4" poster="assets/videos/testimonials/tmg-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 2" width="720" height="1280"></video>
+                <button class="tst__play" type="button" aria-label="Watch client feedback video 2">&#9654;</button>
               </li>
               <li class="tst__card tst__card--photo">
                 <img src="assets/photos/testimonials/nestle-certificate.webp" alt="blissify Great Place to Work certification" loading="eager" width="720" height="1280">
@@ -9509,8 +9523,8 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
                 </div>
               </li>
               <li class="tst__card tst__card--photo tst__card--video">
-                <video src="assets/videos/testimonials/feedback-1.mp4" poster="assets/videos/testimonials/feedback-1-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 1" width="1080" height="1920"></video>
-                <button class="tst__sound" type="button" aria-label="Turn sound on">&#128263;</button>
+                <video src="assets/videos/testimonials/feedback-1.mp4" poster="assets/videos/testimonials/feedback-1-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 3" width="1080" height="1920"></video>
+                <button class="tst__play" type="button" aria-label="Watch client feedback video 3">&#9654;</button>
               </li>
               <li class="tst__card tst__card--quote">
                 <span class="tst__mark" aria-hidden="true">&ldquo;</span>
@@ -9524,8 +9538,8 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
                 </div>
               </li>
               <li class="tst__card tst__card--photo tst__card--video">
-                <video src="assets/videos/testimonials/feedback-2.mp4" poster="assets/videos/testimonials/feedback-2-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 2" width="1080" height="1920"></video>
-                <button class="tst__sound" type="button" aria-label="Turn sound on">&#128263;</button>
+                <video src="assets/videos/testimonials/feedback-2.mp4" poster="assets/videos/testimonials/feedback-2-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 4" width="1080" height="1920"></video>
+                <button class="tst__play" type="button" aria-label="Watch client feedback video 4">&#9654;</button>
               </li>
               <li class="tst__card tst__card--quote">
                 <span class="tst__mark" aria-hidden="true">&ldquo;</span>
@@ -9550,8 +9564,8 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
                 </div>
               </li>
               <li class="tst__card tst__card--photo tst__card--video">
-                <video src="assets/videos/testimonials/feedback-3.mp4" poster="assets/videos/testimonials/feedback-3-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 3" width="1080" height="1920"></video>
-                <button class="tst__sound" type="button" aria-label="Turn sound on">&#128263;</button>
+                <video src="assets/videos/testimonials/feedback-3.mp4" poster="assets/videos/testimonials/feedback-3-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 5" width="1080" height="1920"></video>
+                <button class="tst__play" type="button" aria-label="Watch client feedback video 5">&#9654;</button>
               </li>
               <li class="tst__card tst__card--quote">
                 <span class="tst__mark" aria-hidden="true">&ldquo;</span>
@@ -9565,8 +9579,8 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
                 </div>
               </li>
               <li class="tst__card tst__card--photo tst__card--video">
-                <video src="assets/videos/testimonials/feedback-4.mp4" poster="assets/videos/testimonials/feedback-4-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 4" width="1080" height="1920"></video>
-                <button class="tst__sound" type="button" aria-label="Turn sound on">&#128263;</button>
+                <video src="assets/videos/testimonials/feedback-4.mp4" poster="assets/videos/testimonials/feedback-4-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 6" width="1080" height="1920"></video>
+                <button class="tst__play" type="button" aria-label="Watch client feedback video 6">&#9654;</button>
               </li>
               <li class="tst__card tst__card--quote">
                 <span class="tst__mark" aria-hidden="true">&ldquo;</span>
@@ -9591,8 +9605,8 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
                 </div>
               </li>
               <li class="tst__card tst__card--photo tst__card--video">
-                <video src="assets/videos/testimonials/feedback-5.mp4" poster="assets/videos/testimonials/feedback-5-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 5" width="1080" height="1920"></video>
-                <button class="tst__sound" type="button" aria-label="Turn sound on">&#128263;</button>
+                <video src="assets/videos/testimonials/feedback-5.mp4" poster="assets/videos/testimonials/feedback-5-poster.webp" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video 7" width="1080" height="1920"></video>
+                <button class="tst__play" type="button" aria-label="Watch client feedback video 7">&#9654;</button>
               </li>
               <li class="tst__card tst__card--quote">
                 <span class="tst__mark" aria-hidden="true">&ldquo;</span>
@@ -10532,7 +10546,7 @@ if (window.BlissifyAssets) window.BlissifyAssets.start();
 </script>
 <script>
   /* new-media videos: they only play while on screen (saves data), and not at all
-     for visitors who ask for less motion. Tap the speaker on a feedback video for sound. */
+     for visitors who ask for less motion. Click a feedback video to watch it with sound. */
   (function () {
     var videos = Array.prototype.slice.call(document.querySelectorAll('video'));
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10545,17 +10559,49 @@ if (window.BlissifyAssets) window.BlissifyAssets.start();
       videos.forEach(function (v) { io.observe(v); });
     } else { videos.forEach(play); }
 
+    /* a feedback video opens in the middle of the screen, with sound; a click anywhere outside it closes it */
     var trackEl = document.getElementById('tst-track');
-    if (trackEl) trackEl.addEventListener('click', function (e) {
-      var card = e.target.closest && e.target.closest('.tst__card--video');
-      if (!card) return;
-      var btn = card.querySelector('.tst__sound'), v = card.querySelector('video');
-      var on = v.muted;
-      trackEl.querySelectorAll('video').forEach(function (o) { o.muted = true; });
-      trackEl.querySelectorAll('.tst__sound').forEach(function (b) { b.innerHTML = '&#128263;'; b.setAttribute('aria-label', 'Turn sound on'); });
-      if (on) { v.muted = false; btn.innerHTML = '&#128266;'; btn.setAttribute('aria-label', 'Turn sound off'); }
-      if (v.paused) play(v);
+    if (!trackEl) return;
+    var box = document.createElement('div');
+    box.className = 'vbox';
+    box.hidden = true;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Client feedback video');
+    box.innerHTML = '<button class="vbox__close" type="button" aria-label="Close video">&times;</button><video controls playsinline></video>';
+    document.body.appendChild(box);
+    var big = box.querySelector('video'), opener = null, paused = [], overflow = '';
+    function open(card) {
+      var v = card.querySelector('video');
+      opener = card.querySelector('button');
+      paused = videos.filter(function (o) { return !o.paused; });
+      paused.forEach(function (o) { o.pause(); });
+      big.poster = v.getAttribute('poster') || '';
+      big.src = v.getAttribute('src') || v.currentSrc;
+      overflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      box.hidden = false;
+      big.muted = false;
+      play(big);
+      box.querySelector('button').focus({ preventScroll: true });
+    }
+    function close() {
+      if (box.hidden) return;
+      big.pause(); big.removeAttribute('src'); big.load();
+      box.hidden = true;
+      document.documentElement.style.overflow = overflow;
+      paused.forEach(play);
+      if (opener) opener.focus({ preventScroll: true });
+    }
+    trackEl.addEventListener('click', function (e) {
+      if (e.defaultPrevented) return;                       /* the row was being dragged */
+      /* with the mouse the row holds the pointer, so look at what is under it */
+      var at = e.target === trackEl ? document.elementFromPoint(e.clientX, e.clientY) : e.target;
+      var card = at && at.closest && at.closest('.tst__card--video');
+      if (card) open(card);
     });
+    box.addEventListener('click', function (e) { if (e.target !== big) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   })();
 </script>
 <style id="mobile-compact">

@@ -118,7 +118,7 @@ function testimonials(content) {
       video += 1;
       return `              <li class="tst__card tst__card--photo tst__card--video">
                 <video src="${url(t.src)}" poster="${url(t.poster)}" muted loop playsinline preload="none" data-tst-video aria-label="Client feedback video ${video}" width="${t.width}" height="${t.height}"></video>
-                <button class="tst__sound" type="button" aria-label="Turn sound on">&#128263;</button>
+                <button class="tst__play" type="button" aria-label="Watch client feedback video ${video}">&#9654;</button>
               </li>`;
     }
     const size = quoteSize(t);
