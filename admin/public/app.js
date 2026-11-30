@@ -495,6 +495,24 @@
       }, { multiple: true }));
   }
 
+  // how the game shows on the Games page: its animation, circle colour and extra writing
+  function choiceField(label, object, key, options, hint) {
+    const select = el('select', {}, ...options.map(([value, name]) => el('option', { value }, name)));
+    select.value = object[key] || '';
+    select.onchange = () => { object[key] = select.value; changed(); render(); };
+    return el('label', { className: 'field' }, el('span', {}, label), select, hint ? el('small', { className: 'hint' }, hint) : null);
+  }
+  function pageLook(g) {
+    for (const key of ['animation', 'colour', 'label', 'note', 'questions']) if (g[key] == null) g[key] = '';
+    return [
+      choiceField('Animation on the Games page', g, 'animation', [['', 'None: show the photos'], ['double', 'Double Game: cards that turn to their questions'], ['last7', 'The Last 7: the box opens and the cards rise']]),
+      choiceField('Circle colour', g, 'colour', [['', 'Automatic'], ['red', 'Red'], ['yellow', 'Yellow'], ['purple', 'Purple']]),
+      field('Small label above the name', g, 'label', { max: 40 }),
+      field('Highlight lines', g, 'note', { area: true, max: 300, hint: 'One per line. Text before a colon shows in yellow.' }),
+      ...(g.animation === 'double' ? [field('Card questions', g, 'questions', { area: true, max: 4000, hint: 'One question per line. Leave empty to use the five starting questions.' })] : []),
+    ];
+  }
+
   function gamesPanel(c) {
     return [
       el('p', { className: 'hint' }, 'These show on the Games page of the website. Press Save after editing.'),
@@ -503,7 +521,7 @@
         button('+ Add a game or product', () => {
           let id;
           do { id = `game-${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`; } while (c.games.some((g) => g.id === id));
-          c.games.unshift({ id, name: '', description: '', price: null, oldPrice: null, images: [] });
+          c.games.unshift({ id, name: '', description: '', price: null, oldPrice: null, animation: '', colour: '', label: '', note: '', questions: '', images: [] });
           changed(); render();
         }, 'add'),
         el('a', { className: 'btn', href: '/games.html', target: '_blank', rel: 'noopener' }, 'Open the Games page')),
@@ -514,7 +532,8 @@
           field('Description', g, 'description', { area: true, max: 1200 }),
           priceFields(g),
           stockField(g),
-          gamePictures(g));
+          gamePictures(g),
+          ...pageLook(g));
         return section;
       }),
     ];

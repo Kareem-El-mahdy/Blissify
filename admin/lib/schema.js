@@ -49,6 +49,10 @@ function list(v, where, min, max) {
   return v;
 }
 const obj = (v, where) => (v && typeof v === 'object' && !Array.isArray(v) ? v : fail(where, 'wrong data'));
+function choice(v, where, allowed) {
+  const s = v == null ? '' : v;
+  return allowed.includes(s) ? s : fail(where, 'choose one from the list');
+}
 const IMAGES = ['png', 'jpg', 'jpeg', 'webp'];
 const VIDEOS = ['mp4'];
 
@@ -124,6 +128,12 @@ function validate(input, root) {
       description: paragraph(g.description, `${w} (description)`, 1200),
       price: now,
       oldPrice: old,
+      // how it shows on the Games page
+      animation: choice(g.animation, `${w} (animation)`, ['', 'double', 'last7']),
+      colour: choice(g.colour, `${w} (circle colour)`, ['', 'red', 'yellow', 'purple']),
+      label: text(g.label, `${w} (small label)`, { max: 40, optional: true }),
+      note: paragraph(g.note, `${w} (highlight lines)`, 300),
+      questions: paragraph(g.questions, `${w} (card questions)`, 4000),
       images: list(g.images, `${w} (pictures)`, 1, 8).map((m, j) => {
         const where = `${w} (picture ${j + 1})`; obj(m, where);
         return { src: file(m.src, where, IMAGES, root), width: size(m.width, where), height: size(m.height, where) };

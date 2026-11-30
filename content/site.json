@@ -459,5 +459,85 @@
         }
       ]
     }
+  ],
+  "games": [
+    {
+      "id": "game-double",
+      "name": "Double Game",
+      "description": "Two games in one box! Question side up: pull a card, answer it, and find out who your teammates really are. Card side up: shuffle and play your favourite card game.",
+      "price": 250,
+      "oldPrice": 320,
+      "animation": "double",
+      "colour": "red",
+      "label": "For engagement",
+      "note": "No right or wrong answers. Just be honest and have fun.\nWhat happens in the game, stays in the game.",
+      "questions": "",
+      "images": [
+        {
+          "src": "assets/games/double/photo-1.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "src": "assets/games/double/photo-2.jpg",
+          "width": 900,
+          "height": 900
+        },
+        {
+          "src": "assets/games/double/photo-3.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "src": "assets/games/double/photo-4.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "src": "assets/games/double/photo-5.jpg",
+          "width": 800,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "id": "game-last7",
+      "name": "The Last 7",
+      "description": "Everything matters… until you can only keep seven! Your team picks values, debates (nicely), protects favourites with influence tokens, and walks out agreeing on what really counts.",
+      "price": 450,
+      "oldPrice": 550,
+      "animation": "last7",
+      "colour": "yellow",
+      "label": "",
+      "note": "Designed for: leadership teams, senior and middle managers, key decision-makers across functions\nInside the box: value cards, influence tokens, instruction cards, decision sheet, tool guide",
+      "questions": "",
+      "images": [
+        {
+          "src": "assets/games/last7/photo-1.jpg",
+          "width": 720,
+          "height": 720
+        },
+        {
+          "src": "assets/games/last7/photo-2.jpg",
+          "width": 720,
+          "height": 720
+        },
+        {
+          "src": "assets/games/last7/photo-3.jpg",
+          "width": 720,
+          "height": 720
+        },
+        {
+          "src": "assets/games/last7/photo-4.jpg",
+          "width": 720,
+          "height": 720
+        },
+        {
+          "src": "assets/games/last7/photo-5.jpg",
+          "width": 720,
+          "height": 720
+        }
+      ]
+    }
   ]
 }

@@ -1,4 +1,5 @@
 'use strict';
+const { SCENES } = require('./scenes');
 // Turns content/site.json into the HTML blocks of index.html.
 // Each block sits between <!-- cms:NAME --> and <!-- /cms:NAME --> comments.
 
@@ -154,29 +155,49 @@ const BLOCKS = {
 const money = (n) => `${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })} EGP`;
 const discountOf = (g) => (g.oldPrice ? Math.round((1 - g.price / g.oldPrice) * 100) : 0);
 
+// circle colour on the Games page, and the writing that reads on it
+const COLOURS = { red: ['#ef4242', '#ffffff'], yellow: ['#ffc70a', '#1b1851'], purple: ['#4b45c6', '#ffffff'] };
+// "Designed for: managers" shows the part before the colon in yellow
+const noteLine = (line) => { const i = line.indexOf(':'); return i > 0 && i < 40 ? `<b>${esc(line.slice(0, i + 1))}</b>${esc(line.slice(i + 1))}` : `<b>${esc(line)}</b>`; };
+
 function games(content) {
-  if (!content.games || !content.games.length) return '      <p class="empty">New games are coming soon.</p>';
-  return content.games.map((g) => {
+  if (!content.games || !content.games.length) return '    <p class="empty">New games are coming soon.</p>';
+  const list = content.games.map((g, i) => ({ g, scene: SCENES[g.animation], colour: COLOURS[g.colour] || Object.values(COLOURS)[i % 3] }));
+  const scenes = list.map(({ g, scene }) => {
     const [main] = g.images;
-    const off = discountOf(g);
-    const badge = off > 0 ? `\n          <span class="game__badge">${off}% OFF</span>` : '';
-    const thumbs = g.images.length < 2 ? '' : `\n        <div class="game__thumbs">${g.images.map((m, i) =>
-      `<button type="button" aria-pressed="${i === 0}" aria-label="Photo ${i + 1}"><img src="${url(m.src)}" alt="" loading="lazy"></button>`).join('')}</div>`;
-    const text = g.description ? `\n          <p class="game__text">${esc(g.description)}</p>
-          <button class="game__more" type="button" hidden>More</button>` : '';
-    const old = off > 0 ? `<del>${money(g.oldPrice)}</del>` : '';
-    return `      <article class="game" id="${esc(g.id)}">
-        <div class="game__media">
-          <img class="game__main" src="${url(main.src)}" alt="${esc(g.name)}" width="${main.width}" height="${main.height}" loading="lazy">${badge}
-        </div>${thumbs}
-        <div class="game__body">
-          <h2>${esc(g.name)}</h2>${text}
-          <p class="price"><strong>${money(g.price)}</strong>${old}</p>
-          <p class="game__stock" hidden></p>
-          <a class="btn" href="checkout.html?game=${esc(g.id)}">Order now</a>
-        </div>
-      </article>`;
+    return `      <div class="scene" data-for="${esc(g.id)}">${scene ? scene.make(g, esc)
+      : `<img class="plain" src="${url(main.src)}" data-first="${url(main.src)}" alt="${esc(g.name)}" width="${main.width}" height="${main.height}">`}</div>`;
   }).join('\n');
+  const details = list.map(({ g, scene, colour }, i) => {
+    const off = discountOf(g);
+    const label = g.label ? `\n        <p class="game__label">${esc(g.label)}</p>` : '';
+    const text = g.description ? `\n        <p class="game__text">${esc(g.description)}</p>` : '';
+    const note = g.note ? `\n        <p class="game__note">${g.note.split('\n').filter(Boolean).map(noteLine).join('<br>')}</p>` : '';
+    const photos = [...(scene ? ['<button type="button" aria-pressed="true" aria-label="Animation" data-photo="">&#9654;</button>'] : []),
+      ...g.images.map((m, n) => `<button type="button" aria-pressed="${!scene && n === 0}" aria-label="Photo ${n + 1}" data-photo="${url(m.src)}"><img src="${url(m.src)}" alt="" loading="lazy"></button>`)];
+    const thumbs = photos.length < 2 ? '' : `\n        <div class="game__thumbs">${photos.join('')}</div>`;
+    const old = off > 0 ? `<del>${money(g.oldPrice)}</del><span class="show-off">${off}% OFF</span>` : '';
+    return `    <article class="game${i ? '' : ' active'}" id="${esc(g.id)}" data-colour="${colour[0]}" data-ink="${colour[1]}">
+      <div class="game__cost"><p class="price"><strong>${money(g.price)}</strong>${old}</p></div>
+      <div class="game__info">${label}
+        <h2>${esc(g.name)}</h2>${text}${note}${thumbs}
+        <p class="game__stock" hidden></p>
+        <a class="btn" href="checkout.html?game=${esc(g.id)}">Order now</a>
+      </div>
+    </article>`;
+  }).join('\n');
+  const dock = list.map(({ g, scene }, i) =>
+    `      <button type="button" data-game="${esc(g.id)}" aria-pressed="${i === 0}"><span class="mini">${scene ? scene.mini : `<img src="${url(g.images[0].src)}" alt="" loading="lazy">`}</span>${esc(g.name)}</button>`).join('\n');
+  const [first] = list;
+  return `    <div class="show-disc" style="--from:${first.colour[0]};--to:${first.colour[0]}"></div>
+    <div class="stage" style="--ink:${first.colour[1]}">
+${scenes}
+      <img class="viewer" alt="">
+    </div>
+${details}
+    <nav class="dock" aria-label="All games">
+${dock}
+    </nav>`;
 }
 
 function fill(html, blocks, content, page) {

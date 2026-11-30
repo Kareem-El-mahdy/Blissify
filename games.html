@@ -11,7 +11,7 @@
   :root { --navy: #1b1851; --yellow: #ffc70a; --red: #ef4242; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--navy); color: #fff; font: 16px/1.6 "Segoe UI", system-ui, Arial, sans-serif; }
-  h1, h2, .bb, .nav a, .btn, .price { font-family: bb, serif; }
+  h1, h2, .bb, .nav a, .btn, .price { font-family: bb, serif; font-weight: 400; }
   a { color: inherit; }
   img { display: block; max-width: 100%; }
   .wrap { width: min(1180px, 100% - 32px); margin: 0 auto; }
@@ -25,35 +25,7 @@
   .nav__toggle { display: none; margin-left: auto; width: 44px; height: 40px; border: 0; background: none; cursor: pointer; }
   .nav__toggle span { display: block; width: 24px; height: 3px; margin: 4px auto; border-radius: 2px; background: var(--yellow); }
 
-  .head { padding: 54px 0 28px; text-align: center; }
-  .head h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 1.05; }
-  .head h1 span { color: var(--yellow); }
-  .head p { margin: 10px auto 0; max-width: 34rem; opacity: .85; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; padding: 12px 0 70px; align-items: start; }
-  .game { display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: #fff; color: var(--navy); }
-  .game__media { position: relative; aspect-ratio: 1 / 1; background: #f2f1f8; }
-  .game__main { width: 100%; height: 100%; object-fit: contain; }
-  .game__badge { position: absolute; top: 12px; left: 12px; padding: 4px 12px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: .85rem; }
-  .game__thumbs { display: flex; gap: 8px; padding: 10px 14px 0; overflow-x: auto; }
-  .game__thumbs button { flex: none; width: 52px; height: 52px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #f2f1f8; cursor: pointer; }
-  .game__thumbs button[aria-pressed="true"] { border-color: var(--yellow); }
-  .game__thumbs img { width: 100%; height: 100%; object-fit: cover; }
-  .game__body { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px 18px; flex: 1; }
-  .game h2 { margin: 0; font-size: 1.45rem; line-height: 1.2; }
-  .game__text { margin: 0; font-size: .95rem; white-space: pre-line; overflow-wrap: anywhere; }
-  .game__text.is-short { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .game__more { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--red); font: 600 .85rem/1.4 inherit; cursor: pointer; }
-  .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 2px 0 0; }
-  .price strong { font-size: 1.6rem; }
-  .price del { font-size: 1rem; opacity: .55; }
-  .btn { display: inline-block; margin-top: auto; padding: 11px 18px; border: 0; border-radius: 999px; background: var(--yellow); color: var(--navy); text-align: center; text-decoration: none; font-weight: 700; }
-  .btn:hover { background: var(--navy); color: #fff; }
-  .btn[aria-disabled="true"] { background: #d8d7e6; color: #5a578a; pointer-events: none; }
-  .game__stock { margin: 0; font-size: .85rem; font-weight: 600; color: #2c7a3f; }
-  .game__stock.is-out { color: var(--red); }
   :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-  .empty { grid-column: 1 / -1; margin: 30px 0 60px; text-align: center; font-size: 1.2rem; opacity: .85; }
 
   .foot { padding: 28px 0 40px; border-top: 1px solid rgba(255, 255, 255, .15); text-align: center; font-size: .9rem; }
   .foot a { margin: 0 10px; }
@@ -63,24 +35,9 @@
     .nav__toggle { display: block; }
     .nav__links { display: none; width: 100%; flex-direction: column; gap: 12px; padding: 8px 0 12px; margin: 0; }
     .nav.is-open .nav__links { display: flex; }
-    .head { padding: 34px 0 16px; }
-    .head p { font-size: .9rem; }
-    .wrap { width: calc(100% - 20px); }
-    .grid { grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 40px; }
-    .game { border-radius: 14px; }
-    .game__badge { top: 7px; left: 7px; padding: 2px 8px; font-size: .7rem; }
-    .game__thumbs { gap: 5px; padding: 6px 8px 0; }
-    .game__thumbs button { width: 34px; height: 34px; border-radius: 7px; }
-    .game__body { gap: 5px; padding: 8px 10px 12px; }
-    .game h2 { font-size: .98rem; }
-    .game__text { font-size: .75rem; line-height: 1.45; }
-    .game__more { font-size: .72rem; }
-    .price strong { font-size: 1.05rem; }
-    .price del { font-size: .75rem; }
-    .btn { padding: 8px 10px; font-size: .8rem; }
-    .game__stock { font-size: .72rem; }
   }
 </style>
+<link rel="stylesheet" href="assets/css/games.css">
 </head>
 <body>
   <nav class="nav" aria-label="Main">
@@ -96,14 +53,42 @@
     </div>
   </nav>
 
-  <header class="head wrap">
-    <h1>blissify <span>Games</span></h1>
-    <p>Games and products that bring your team together.</p>
-  </header>
-
-  <main class="grid wrap">
+  <main class="show">
+    <h1 class="show-title">blissify <span>Games</span></h1>
 <!-- cms:games -->
-      <p class="empty">New games are coming soon.</p>
+    <div class="show-disc" style="--from:#ef4242;--to:#ef4242"></div>
+    <div class="stage" style="--ink:#ffffff">
+      <div class="scene" data-for="game-double"><div class="deck" data-questions="[&quot;لو هتقعد ساعه مع اي شخص تختاره هيكون مين ؟&quot;,&quot;ايه اغرب حاجه كنت مصدقها و اتصدمت انها غلط او مش حقيقية ؟&quot;,&quot;ايه اول impression اخدته عن اليوم ؟&quot;,&quot;لو هتغير عادة واحده من حياتك هتغير عادة ايه ؟&quot;,&quot;إيه الحاجة اللي كل الناس بتحبها وإنت شايفها Overrated؟&quot;]"><div class="card" data-i="0" style="--f:0ms;--fan:-44.0deg;--d:0ms"><span class="inner"><span class="cf"><svg viewBox="0 0 250 350" font-family="Montserrat, 'Century Gothic', Arial, sans-serif" aria-hidden="true"><rect width="250" height="350" rx="16" fill="#e9564a"/><rect x="25" y="25" width="200" height="300" rx="14" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/><rect x="10" y="12" width="40" height="68" fill="#e9564a"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#fff">2</text><g transform="translate(18 50) scale(0.24)" fill="#fff"><path d="M50 6C80 31 94 46 94 61C94 74 84 82 73 82C65 82 59 79 55 74C56 84 60 89 69 95H31C40 89 44 84 45 74C41 79 35 82 27 82C16 82 6 74 6 61C6 46 20 31 50 6Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#e9564a" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(180 125 175)"><rect x="10" y="12" width="40" height="68" fill="#e9564a"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#fff">2</text><g transform="translate(18 50) scale(0.24)" fill="#fff"><path d="M50 6C80 31 94 46 94 61C94 74 84 82 73 82C65 82 59 79 55 74C56 84 60 89 69 95H31C40 89 44 84 45 74C41 79 35 82 27 82C16 82 6 74 6 61C6 46 20 31 50 6Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#e9564a" stroke-width="5" stroke-linecap="round"/></g></g><g transform="translate(100 150) scale(0.5)" fill="#fff"><path d="M50 6C80 31 94 46 94 61C94 74 84 82 73 82C65 82 59 79 55 74C56 84 60 89 69 95H31C40 89 44 84 45 74C41 79 35 82 27 82C16 82 6 74 6 61C6 46 20 31 50 6Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#e9564a" stroke-width="5" stroke-linecap="round"/></g></svg></span><span class="cb"><svg viewBox="0 0 600 848" aria-hidden="true"><rect width="600" height="848" fill="#17163b"/><circle cx="-12" cy="-8" r="268" fill="#e8483f"/><circle cx="628" cy="880" r="316" fill="#f8c40c"/><path fill="#f4f1ea" d="M-4 121L222 78V348C262 292 322 262 394 262C512 262 598 350 598 470C598 636 460 782 292 782C240 782 198 770 160 750C118 728 96 740 54 776L50 330C48 244 30 180 -4 121Z"/><path fill="#17163b" d="M161 537H478C478 625 407 692 320 692C232 692 161 625 161 537Z"/></svg><p dir="auto">لو هتقعد ساعه مع اي شخص تختاره هيكون مين ؟</p></span></span></div><div class="card" data-i="1" style="--f:70ms;--fan:-33.0deg;--d:45ms"><span class="inner"><span class="cf"><svg viewBox="0 0 250 350" font-family="Montserrat, 'Century Gothic', Arial, sans-serif" aria-hidden="true"><rect width="250" height="350" rx="16" fill="#17163b"/><rect x="25" y="25" width="200" height="300" rx="14" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/><rect x="10" y="12" width="40" height="68" fill="#17163b"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#fff">4</text><g transform="translate(18 50) scale(0.24)" fill="#fff"><circle cx="50" cy="26" r="21"/><circle cx="27" cy="60" r="21"/><circle cx="73" cy="60" r="21"/><path d="M42 42H58V62C58 80 62 88 70 95H30C38 88 42 80 42 62Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#17163b" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(180 125 175)"><rect x="10" y="12" width="40" height="68" fill="#17163b"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#fff">4</text><g transform="translate(18 50) scale(0.24)" fill="#fff"><circle cx="50" cy="26" r="21"/><circle cx="27" cy="60" r="21"/><circle cx="73" cy="60" r="21"/><path d="M42 42H58V62C58 80 62 88 70 95H30C38 88 42 80 42 62Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#17163b" stroke-width="5" stroke-linecap="round"/></g></g><g transform="translate(100 150) scale(0.5)" fill="#fff"><circle cx="50" cy="26" r="21"/><circle cx="27" cy="60" r="21"/><circle cx="73" cy="60" r="21"/><path d="M42 42H58V62C58 80 62 88 70 95H30C38 88 42 80 42 62Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#17163b" stroke-width="5" stroke-linecap="round"/></g></svg></span><span class="cb"><svg viewBox="0 0 600 848" aria-hidden="true"><rect width="600" height="848" fill="#17163b"/><circle cx="-12" cy="-8" r="268" fill="#e8483f"/><circle cx="628" cy="880" r="316" fill="#f8c40c"/><path fill="#f4f1ea" d="M-4 121L222 78V348C262 292 322 262 394 262C512 262 598 350 598 470C598 636 460 782 292 782C240 782 198 770 160 750C118 728 96 740 54 776L50 330C48 244 30 180 -4 121Z"/><path fill="#17163b" d="M161 537H478C478 625 407 692 320 692C232 692 161 625 161 537Z"/></svg><p dir="auto">ايه اغرب حاجه كنت مصدقها و اتصدمت انها غلط او مش حقيقية ؟</p></span></span></div><div class="card" data-i="2" style="--f:140ms;--fan:-22.0deg;--d:90ms"><span class="inner"><span class="cf"><svg viewBox="0 0 250 350" font-family="Montserrat, 'Century Gothic', Arial, sans-serif" aria-hidden="true"><rect width="250" height="350" rx="16" fill="#efedee"/><rect x="25" y="25" width="200" height="300" rx="14" fill="none" stroke="#17163b" stroke-width="1.6" opacity=".75"/><rect x="10" y="12" width="40" height="68" fill="#efedee"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#17163b">5</text><g transform="translate(18 50) scale(0.24)" fill="#17163b"><path d="M50 90C20 68 6 52 6 33C6 19 17 9 30 9C39 9 46 14 50 23C54 14 61 9 70 9C83 9 94 19 94 33C94 52 80 68 50 90Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#efedee" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(180 125 175)"><rect x="10" y="12" width="40" height="68" fill="#efedee"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#17163b">5</text><g transform="translate(18 50) scale(0.24)" fill="#17163b"><path d="M50 90C20 68 6 52 6 33C6 19 17 9 30 9C39 9 46 14 50 23C54 14 61 9 70 9C83 9 94 19 94 33C94 52 80 68 50 90Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#efedee" stroke-width="5" stroke-linecap="round"/></g></g><g transform="translate(100 150) scale(0.5)" fill="#17163b"><path d="M50 90C20 68 6 52 6 33C6 19 17 9 30 9C39 9 46 14 50 23C54 14 61 9 70 9C83 9 94 19 94 33C94 52 80 68 50 90Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#efedee" stroke-width="5" stroke-linecap="round"/></g></svg></span><span class="cb"><svg viewBox="0 0 600 848" aria-hidden="true"><rect width="600" height="848" fill="#17163b"/><circle cx="-12" cy="-8" r="268" fill="#e8483f"/><circle cx="628" cy="880" r="316" fill="#f8c40c"/><path fill="#f4f1ea" d="M-4 121L222 78V348C262 292 322 262 394 262C512 262 598 350 598 470C598 636 460 782 292 782C240 782 198 770 160 750C118 728 96 740 54 776L50 330C48 244 30 180 -4 121Z"/><path fill="#17163b" d="M161 537H478C478 625 407 692 320 692C232 692 161 625 161 537Z"/></svg><p dir="auto">ايه اول impression اخدته عن اليوم ؟</p></span></span></div><div class="card" data-i="3" style="--f:210ms;--fan:-11.0deg;--d:135ms"><span class="inner"><span class="cf"><svg viewBox="0 0 250 350" font-family="Montserrat, 'Century Gothic', Arial, sans-serif" aria-hidden="true"><rect width="250" height="350" rx="16" fill="#e9564a"/><rect x="25" y="25" width="200" height="300" rx="14" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/><rect x="10" y="12" width="40" height="68" fill="#e9564a"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#fff">7</text><g transform="translate(18 50) scale(0.24)" fill="#fff"><path d="M50 6C80 31 94 46 94 61C94 74 84 82 73 82C65 82 59 79 55 74C56 84 60 89 69 95H31C40 89 44 84 45 74C41 79 35 82 27 82C16 82 6 74 6 61C6 46 20 31 50 6Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#e9564a" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(180 125 175)"><rect x="10" y="12" width="40" height="68" fill="#e9564a"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#fff">7</text><g transform="translate(18 50) scale(0.24)" fill="#fff"><path d="M50 6C80 31 94 46 94 61C94 74 84 82 73 82C65 82 59 79 55 74C56 84 60 89 69 95H31C40 89 44 84 45 74C41 79 35 82 27 82C16 82 6 74 6 61C6 46 20 31 50 6Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#e9564a" stroke-width="5" stroke-linecap="round"/></g></g><g transform="translate(100 150) scale(0.5)" fill="#fff"><path d="M50 6C80 31 94 46 94 61C94 74 84 82 73 82C65 82 59 79 55 74C56 84 60 89 69 95H31C40 89 44 84 45 74C41 79 35 82 27 82C16 82 6 74 6 61C6 46 20 31 50 6Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#e9564a" stroke-width="5" stroke-linecap="round"/></g></svg></span><span class="cb"><svg viewBox="0 0 600 848" aria-hidden="true"><rect width="600" height="848" fill="#17163b"/><circle cx="-12" cy="-8" r="268" fill="#e8483f"/><circle cx="628" cy="880" r="316" fill="#f8c40c"/><path fill="#f4f1ea" d="M-4 121L222 78V348C262 292 322 262 394 262C512 262 598 350 598 470C598 636 460 782 292 782C240 782 198 770 160 750C118 728 96 740 54 776L50 330C48 244 30 180 -4 121Z"/><path fill="#17163b" d="M161 537H478C478 625 407 692 320 692C232 692 161 625 161 537Z"/></svg><p dir="auto">لو هتغير عادة واحده من حياتك هتغير عادة ايه ؟</p></span></span></div><div class="card" data-i="4" style="--f:280ms;--fan:0.0deg;--d:180ms"><span class="inner"><span class="cf"><svg viewBox="0 0 250 350" font-family="Montserrat, 'Century Gothic', Arial, sans-serif" aria-hidden="true"><rect width="250" height="350" rx="16" fill="#17163b"/><rect x="25" y="25" width="200" height="300" rx="14" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/><rect x="10" y="12" width="40" height="68" fill="#17163b"/><text x="30" y="44" font-size="24" text-anchor="middle" fill="#fff">10</text><g transform="translate(18 50) scale(0.24)" fill="#fff"><circle cx="50" cy="26" r="21"/><circle cx="27" cy="60" r="21"/><circle cx="73" cy="60" r="21"/><path d="M42 42H58V62C58 80 62 88 70 95H30C38 88 42 80 42 62Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#17163b" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(180 125 175)"><rect x="10" y="12" width="40" height="68" fill="#17163b"/><text x="30" y="44" font-size="24" text-anchor="middle" fill="#fff">10</text><g transform="translate(18 50) scale(0.24)" fill="#fff"><circle cx="50" cy="26" r="21"/><circle cx="27" cy="60" r="21"/><circle cx="73" cy="60" r="21"/><path d="M42 42H58V62C58 80 62 88 70 95H30C38 88 42 80 42 62Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#17163b" stroke-width="5" stroke-linecap="round"/></g></g><g transform="translate(100 150) scale(0.5)" fill="#fff"><circle cx="50" cy="26" r="21"/><circle cx="27" cy="60" r="21"/><circle cx="73" cy="60" r="21"/><path d="M42 42H58V62C58 80 62 88 70 95H30C38 88 42 80 42 62Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#17163b" stroke-width="5" stroke-linecap="round"/></g></svg></span><span class="cb"><svg viewBox="0 0 600 848" aria-hidden="true"><rect width="600" height="848" fill="#17163b"/><circle cx="-12" cy="-8" r="268" fill="#e8483f"/><circle cx="628" cy="880" r="316" fill="#f8c40c"/><path fill="#f4f1ea" d="M-4 121L222 78V348C262 292 322 262 394 262C512 262 598 350 598 470C598 636 460 782 292 782C240 782 198 770 160 750C118 728 96 740 54 776L50 330C48 244 30 180 -4 121Z"/><path fill="#17163b" d="M161 537H478C478 625 407 692 320 692C232 692 161 625 161 537Z"/></svg><p dir="auto">إيه الحاجة اللي كل الناس بتحبها وإنت شايفها Overrated؟</p></span></span></div><div class="card" data-i="5" style="--f:350ms;--fan:11.0deg;--d:225ms"><span class="inner"><span class="cf"><svg viewBox="0 0 250 350" font-family="Montserrat, 'Century Gothic', Arial, sans-serif" aria-hidden="true"><rect width="250" height="350" rx="16" fill="#efedee"/><rect x="25" y="25" width="200" height="300" rx="14" fill="none" stroke="#17163b" stroke-width="1.6" opacity=".75"/><rect x="12" y="14" width="30" height="100" fill="#efedee"/><text transform="translate(34 108) rotate(-90)" font-size="21" letter-spacing="1" fill="#17163b">JOKER</text><g transform="rotate(180 125 175)"><rect x="12" y="14" width="30" height="100" fill="#efedee"/><text transform="translate(34 108) rotate(-90)" font-size="21" letter-spacing="1" fill="#17163b">JOKER</text></g><g transform="translate(90 140) scale(0.7)" fill="#17163b" stroke="#efedee" stroke-width="5" stroke-linejoin="round"><path d="M50 6L92 28L50 50L8 28Z"/><path d="M8 28L50 50V96L8 74Z"/><path d="M92 28L50 50V96L92 74Z"/><text x="20" y="73" font-size="34" font-weight="800" fill="#efedee" stroke="none" transform="skewY(26) translate(0 -14)">b</text></g></svg></span><span class="cb"><svg viewBox="0 0 600 848" aria-hidden="true"><rect width="600" height="848" fill="#17163b"/><circle cx="-12" cy="-8" r="268" fill="#e8483f"/><circle cx="628" cy="880" r="316" fill="#f8c40c"/><path fill="#f4f1ea" d="M-4 121L222 78V348C262 292 322 262 394 262C512 262 598 350 598 470C598 636 460 782 292 782C240 782 198 770 160 750C118 728 96 740 54 776L50 330C48 244 30 180 -4 121Z"/><path fill="#17163b" d="M161 537H478C478 625 407 692 320 692C232 692 161 625 161 537Z"/></svg><p dir="auto">لو هتقعد ساعه مع اي شخص تختاره هيكون مين ؟</p></span></span></div><div class="card" data-i="6" style="--f:420ms;--fan:22.0deg;--d:270ms"><span class="inner"><span class="cf"><svg viewBox="0 0 250 350" font-family="Montserrat, 'Century Gothic', Arial, sans-serif" aria-hidden="true"><rect width="250" height="350" rx="16" fill="#e9564a"/><rect x="25" y="25" width="200" height="300" rx="14" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/><rect x="10" y="12" width="40" height="68" fill="#e9564a"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#fff">Q</text><g transform="translate(18 50) scale(0.24)" fill="#fff"><path d="M50 6C80 31 94 46 94 61C94 74 84 82 73 82C65 82 59 79 55 74C56 84 60 89 69 95H31C40 89 44 84 45 74C41 79 35 82 27 82C16 82 6 74 6 61C6 46 20 31 50 6Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#e9564a" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(180 125 175)"><rect x="10" y="12" width="40" height="68" fill="#e9564a"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#fff">Q</text><g transform="translate(18 50) scale(0.24)" fill="#fff"><path d="M50 6C80 31 94 46 94 61C94 74 84 82 73 82C65 82 59 79 55 74C56 84 60 89 69 95H31C40 89 44 84 45 74C41 79 35 82 27 82C16 82 6 74 6 61C6 46 20 31 50 6Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#e9564a" stroke-width="5" stroke-linecap="round"/></g></g><g transform="translate(100 150) scale(0.5)" fill="#fff"><path d="M50 6C80 31 94 46 94 61C94 74 84 82 73 82C65 82 59 79 55 74C56 84 60 89 69 95H31C40 89 44 84 45 74C41 79 35 82 27 82C16 82 6 74 6 61C6 46 20 31 50 6Z"/><path d="M68 22q11 3 13 15" fill="none" stroke="#e9564a" stroke-width="5" stroke-linecap="round"/></g></svg></span><span class="cb"><svg viewBox="0 0 600 848" aria-hidden="true"><rect width="600" height="848" fill="#17163b"/><circle cx="-12" cy="-8" r="268" fill="#e8483f"/><circle cx="628" cy="880" r="316" fill="#f8c40c"/><path fill="#f4f1ea" d="M-4 121L222 78V348C262 292 322 262 394 262C512 262 598 350 598 470C598 636 460 782 292 782C240 782 198 770 160 750C118 728 96 740 54 776L50 330C48 244 30 180 -4 121Z"/><path fill="#17163b" d="M161 537H478C478 625 407 692 320 692C232 692 161 625 161 537Z"/></svg><p dir="auto">ايه اغرب حاجه كنت مصدقها و اتصدمت انها غلط او مش حقيقية ؟</p></span></span></div><div class="card" data-i="7" style="--f:490ms;--fan:33.0deg;--d:315ms"><span class="inner"><span class="cf"><svg viewBox="0 0 250 350" font-family="Montserrat, 'Century Gothic', Arial, sans-serif" aria-hidden="true"><rect width="250" height="350" rx="16" fill="#f6cd10"/><rect x="25" y="25" width="200" height="300" rx="14" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/><rect x="10" y="12" width="40" height="68" fill="#f6cd10"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#fff">A</text><g transform="translate(18 50) scale(0.24)" fill="#fff" stroke="#f6cd10" stroke-width="5" stroke-linejoin="round"><path d="M50 6L92 28L50 50L8 28Z"/><path d="M8 28L50 50V96L8 74Z"/><path d="M92 28L50 50V96L92 74Z"/><text x="20" y="73" font-size="34" font-weight="800" fill="#f6cd10" stroke="none" transform="skewY(26) translate(0 -14)">b</text></g><g transform="rotate(180 125 175)"><rect x="10" y="12" width="40" height="68" fill="#f6cd10"/><text x="30" y="44" font-size="30" text-anchor="middle" fill="#fff">A</text><g transform="translate(18 50) scale(0.24)" fill="#fff" stroke="#f6cd10" stroke-width="5" stroke-linejoin="round"><path d="M50 6L92 28L50 50L8 28Z"/><path d="M8 28L50 50V96L8 74Z"/><path d="M92 28L50 50V96L92 74Z"/><text x="20" y="73" font-size="34" font-weight="800" fill="#f6cd10" stroke="none" transform="skewY(26) translate(0 -14)">b</text></g></g><g transform="translate(100 150) scale(0.5)" fill="#fff" stroke="#f6cd10" stroke-width="5" stroke-linejoin="round"><path d="M50 6L92 28L50 50L8 28Z"/><path d="M8 28L50 50V96L8 74Z"/><path d="M92 28L50 50V96L92 74Z"/><text x="20" y="73" font-size="34" font-weight="800" fill="#f6cd10" stroke="none" transform="skewY(26) translate(0 -14)">b</text></g></svg></span><span class="cb"><svg viewBox="0 0 600 848" aria-hidden="true"><rect width="600" height="848" fill="#17163b"/><circle cx="-12" cy="-8" r="268" fill="#e8483f"/><circle cx="628" cy="880" r="316" fill="#f8c40c"/><path fill="#f4f1ea" d="M-4 121L222 78V348C262 292 322 262 394 262C512 262 598 350 598 470C598 636 460 782 292 782C240 782 198 770 160 750C118 728 96 740 54 776L50 330C48 244 30 180 -4 121Z"/><path fill="#17163b" d="M161 537H478C478 625 407 692 320 692C232 692 161 625 161 537Z"/></svg><p dir="auto">ايه اول impression اخدته عن اليوم ؟</p></span></span></div><div class="card" data-i="8" style="--f:560ms;--fan:44.0deg;--d:360ms"><span class="inner"><span class="cf"><img src="assets/games/double/ace.jpg" alt="" loading="lazy"></span><span class="cb"><svg viewBox="0 0 600 848" aria-hidden="true"><rect width="600" height="848" fill="#17163b"/><circle cx="-12" cy="-8" r="268" fill="#e8483f"/><circle cx="628" cy="880" r="316" fill="#f8c40c"/><path fill="#f4f1ea" d="M-4 121L222 78V348C262 292 322 262 394 262C512 262 598 350 598 470C598 636 460 782 292 782C240 782 198 770 160 750C118 728 96 740 54 776L50 330C48 244 30 180 -4 121Z"/><path fill="#17163b" d="M161 537H478C478 625 407 692 320 692C232 692 161 625 161 537Z"/></svg><p dir="auto">لو هتغير عادة واحده من حياتك هتغير عادة ايه ؟</p></span></span></div><img class="box" src="assets/games/double/box.jpg" alt="Double Game"></div></div>
+      <div class="scene" data-for="game-last7"><div class="ground"></div><div class="pbox"><img class="olid" src="assets/games/last7/box-lid.webp" alt=""><img class="v" src="assets/games/last7/card-citizen.jpg" alt="" loading="lazy" style="--fan:-48.0deg;--d:0ms"><img class="v" src="assets/games/last7/card-safety.jpg" alt="" loading="lazy" style="--fan:-32.0deg;--d:60ms"><img class="v" src="assets/games/last7/card-how-to.jpg" alt="" loading="lazy" style="--fan:-16.0deg;--d:120ms"><img class="v" src="assets/games/last7/card-boldness.jpg" alt="" loading="lazy" style="--fan:0.0deg;--d:180ms"><img class="v" src="assets/games/last7/card-tokens.jpg" alt="" loading="lazy" style="--fan:16.0deg;--d:240ms"><img class="v" src="assets/games/last7/card-excellence.jpg" alt="" loading="lazy" style="--fan:32.0deg;--d:300ms"><img class="v" src="assets/games/last7/card-credibility.jpg" alt="" loading="lazy" style="--fan:48.0deg;--d:360ms"><img class="obody" src="assets/games/last7/box-open.webp" alt=""><img class="shut" src="assets/games/last7/box-closed.webp" alt="The Last 7"></div></div>
+      <img class="viewer" alt="">
+    </div>
+    <article class="game active" id="game-double" data-colour="#ef4242" data-ink="#ffffff">
+      <div class="game__cost"><p class="price"><strong>250 EGP</strong><del>320 EGP</del><span class="show-off">22% OFF</span></p></div>
+      <div class="game__info">
+        <p class="game__label">For engagement</p>
+        <h2>Double Game</h2>
+        <p class="game__text">Two games in one box! Question side up: pull a card, answer it, and find out who your teammates really are. Card side up: shuffle and play your favourite card game.</p>
+        <p class="game__note"><b>No right or wrong answers. Just be honest and have fun.</b><br><b>What happens in the game, stays in the game.</b></p>
+        <div class="game__thumbs"><button type="button" aria-pressed="true" aria-label="Animation" data-photo="">&#9654;</button><button type="button" aria-pressed="false" aria-label="Photo 1" data-photo="assets/games/double/photo-1.jpg"><img src="assets/games/double/photo-1.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 2" data-photo="assets/games/double/photo-2.jpg"><img src="assets/games/double/photo-2.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 3" data-photo="assets/games/double/photo-3.jpg"><img src="assets/games/double/photo-3.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 4" data-photo="assets/games/double/photo-4.jpg"><img src="assets/games/double/photo-4.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 5" data-photo="assets/games/double/photo-5.jpg"><img src="assets/games/double/photo-5.jpg" alt="" loading="lazy"></button></div>
+        <p class="game__stock" hidden></p>
+        <a class="btn" href="checkout.html?game=game-double">Order now</a>
+      </div>
+    </article>
+    <article class="game" id="game-last7" data-colour="#ffc70a" data-ink="#1b1851">
+      <div class="game__cost"><p class="price"><strong>450 EGP</strong><del>550 EGP</del><span class="show-off">18% OFF</span></p></div>
+      <div class="game__info">
+        <h2>The Last 7</h2>
+        <p class="game__text">Everything matters… until you can only keep seven! Your team picks values, debates (nicely), protects favourites with influence tokens, and walks out agreeing on what really counts.</p>
+        <p class="game__note"><b>Designed for:</b> leadership teams, senior and middle managers, key decision-makers across functions<br><b>Inside the box:</b> value cards, influence tokens, instruction cards, decision sheet, tool guide</p>
+        <div class="game__thumbs"><button type="button" aria-pressed="true" aria-label="Animation" data-photo="">&#9654;</button><button type="button" aria-pressed="false" aria-label="Photo 1" data-photo="assets/games/last7/photo-1.jpg"><img src="assets/games/last7/photo-1.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 2" data-photo="assets/games/last7/photo-2.jpg"><img src="assets/games/last7/photo-2.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 3" data-photo="assets/games/last7/photo-3.jpg"><img src="assets/games/last7/photo-3.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 4" data-photo="assets/games/last7/photo-4.jpg"><img src="assets/games/last7/photo-4.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Photo 5" data-photo="assets/games/last7/photo-5.jpg"><img src="assets/games/last7/photo-5.jpg" alt="" loading="lazy"></button></div>
+        <p class="game__stock" hidden></p>
+        <a class="btn" href="checkout.html?game=game-last7">Order now</a>
+      </div>
+    </article>
+    <nav class="dock" aria-label="All games">
+      <button type="button" data-game="game-double" aria-pressed="true"><span class="mini"><img src="assets/games/double/box.jpg" alt=""></span>Double Game</button>
+      <button type="button" data-game="game-last7" aria-pressed="false"><span class="mini"><img class="shutmini" src="assets/games/last7/box-closed.webp" alt=""></span>The Last 7</button>
+    </nav>
 <!-- /cms:games -->
   </main>
 
@@ -117,19 +102,6 @@
       var nav = document.querySelector('.nav'), toggle = nav.querySelector('.nav__toggle');
       toggle.addEventListener('click', function () {
         toggle.setAttribute('aria-expanded', String(nav.classList.toggle('is-open')));
-      });
-      document.addEventListener('click', function (e) {
-        var thumb = e.target.closest('.game__thumbs button');
-        if (thumb) {
-          var game = thumb.closest('.game');
-          game.querySelector('.game__main').src = thumb.querySelector('img').getAttribute('src');
-          game.querySelectorAll('.game__thumbs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === thumb)); });
-        }
-        var more = e.target.closest('.game__more');
-        if (more) {
-          var short = more.previousElementSibling.classList.toggle('is-short');
-          more.textContent = short ? 'More' : 'Less';
-        }
       });
       // anonymous visit counting for the dashboard (a random id, no personal data)
       function count(step, game) {
@@ -155,14 +127,9 @@
           if (!p.available) { button.textContent = 'Sold out'; button.setAttribute('aria-disabled', 'true'); button.removeAttribute('href'); }
         });
       }).catch(function () {});
-      // "More" only where the description really is cut off
-      document.querySelectorAll('.game__text').forEach(function (t) {
-        t.classList.add('is-short');
-        var more = t.nextElementSibling;
-        if (more && more.classList.contains('game__more')) more.hidden = t.scrollHeight <= t.clientHeight + 1;
-      });
     })();
   </script>
+<script src="assets/js/games.js" defer></script>
 <script src="assets/js/brand.js" defer></script>
 </body>
 </html>

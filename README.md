@@ -50,6 +50,13 @@ Vercel shows the website and, at `/admin`, a view-only demo of the dashboard fil
 data (`admin/public/demo.js` answers instead of a server; it only runs on `*.vercel.app`). Nothing there is
 saved and no real orders are shown. `node admin/demo-data.js` rebuilds the sample data.
 
+### The Games page
+
+Each game added in the dashboard shows on a full-page showcase: a coloured half circle with the price, the
+details beside it, and all games lined up underneath. A game can use an animation (`Double Game` cards or
+`The Last 7` box); without one it shows its photos. Animation artwork is in `assets/games/`, the page style
+and behaviour in `assets/css/games.css` and `assets/js/games.js`, the drawing code in `admin/lib/scenes.js`.
+
 **Do not edit by hand** anything between `<!-- cms:... -->` and `<!-- /cms:... -->` in `index.html`:
 the next save replaces it. Change `content/site.json` and run `npm run build`. Everything outside the
 markers is edited as before. Tests: `npm test`.
