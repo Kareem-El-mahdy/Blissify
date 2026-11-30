@@ -7055,6 +7055,11 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
   if (window.BlissifyAssets) return;
   const intro = document.getElementById('intro-container');
   if (!intro) return;
+  if (location.hash.length > 1) {          // the visitor asked for a section: go straight to it
+    intro.hidden = true;
+    window.addEventListener('load', function () { const target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); });
+    return;
+  }
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const started = performance.now();
@@ -7197,10 +7202,10 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
             <div class="nav_menu-link-wrapper">
               <div class="nav_menu-links">
                 <a
-                  href="/#services" style=" color: white; font-family: bb;" class="nav_link w-nav-link">Services</a><a
+                  href="#services" style=" color: white; font-family: bb;" class="nav_link w-nav-link">Services</a><a
                   href="#academy" style="color: white; font-family: bb; " class="nav_link w-nav-link">Academy</a><a
                   href="https://seminar.blissify.work/" style="color: white; font-family: bb; " class="nav_link w-nav-link">Seminar</a><a
-                  style="color: white; font-family: bb; " href="/#testimonials"
+                  style="color: white; font-family: bb; " href="#testimonials"
                   class="nav_link w-nav-link">Testimonials</a><a
                   style="color: white; font-family: bb; " href="games.html"
                   class="nav_link w-nav-link">Games</a><a
@@ -9489,7 +9494,7 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
       }
     </style>
 
-    <div class="tst">
+    <div class="tst" id="testimonials" style="scroll-margin-top: 80px;">
       <h2 class="tst__title">So, What Did <span>They</span> say?</h2>
 
       <ul class="tst__track" id="tst-track" tabindex="0" aria-label="What our clients said"><!-- cms:testimonials -->
@@ -10207,13 +10212,16 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
     --ft-word-fade: 45%;
     /* TO EDIT THE PHOTO BEHIND THE COLUMNS:
        --ft-photo      = the photo
-       --ft-shade      = navy layer on the photo (last number = strength, 0 to 1)
-       --ft-photo-fade = where it starts to disappear (it is gone before the logo) */
+       --ft-shade      = navy layer on the photo (last number = strength, 0 to 1) */
     --ft-photo: url("assets/photos/footer/footer-bg.webp");
     --ft-shade: rgba(27, 24, 81, .78);
-    --ft-photo-fade: 35%;
     position: relative;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    min-height: 100svh;
+    isolation: isolate;
     margin: 0;
     padding: 0;
     /* navy that gets a little lighter towards the bottom: the "shade going down" */
@@ -10224,21 +10232,17 @@ html.blissify-loading, html.blissify-loading body { overflow: hidden; }
   }
   .ft *, .ft *::before, .ft *::after { box-sizing: border-box; }
 
-  /* the team photo behind the columns: navy on top of it, and it fades away going down,
-     so the big logo at the bottom sits on plain navy */
-  .ft__top { position: relative; }
-  .ft__top::before {
+  /* the team photo covers the whole footer: navy over it for reading, solid navy at the very bottom */
+  .ft::before {
     content: "";
     position: absolute;
+    z-index: -1;
     inset: 0;
     background:
-      linear-gradient(var(--ft-shade), var(--ft-shade)),
-      var(--ft-photo) center 30% / cover no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, #000 var(--ft-photo-fade), transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 var(--ft-photo-fade), transparent 100%);
+      linear-gradient(to bottom, var(--ft-shade) 35%, var(--ft-navy) 100%),
+      var(--ft-photo) center / cover no-repeat;
     pointer-events: none;
   }
-  .ft__top > .ft__cols { position: relative; }   /* the columns sit above the photo */
 
   /* ---------- 1. the four columns, on navy ---------- */
   .ft__cols {

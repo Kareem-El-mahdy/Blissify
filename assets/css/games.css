@@ -49,6 +49,17 @@
 .mini > img { position: absolute; left: 15%; top: 6%; width: 70%; height: 88%; object-fit: contain; }
 .mini > .shutmini { left: 4%; top: -49%; width: auto; height: 147%; max-width: none; }
 
+/* laptops: bigger game buttons in a frame, yellow, and red around the chosen one */
+@media (min-width: 861px) and (orientation: landscape) {
+  .show { --top: 88px; min-height: 540px; }
+  .dock { gap: 18px; padding: 8px 4px 4px; bottom: 6px; }
+  .dock button { justify-content: center; width: max(124px, 17vh); max-width: none; padding: 6px 10px 7px; border: 3px solid var(--yellow); border-radius: 20px; font-size: 14px; color: #fff; opacity: .88; }
+  .dock button[aria-pressed="true"] { border-color: var(--red); background: rgba(239, 66, 66, .14); opacity: 1; }
+  .dock button::after { display: none; }
+  .dock .mini { width: min(108px, 12.5vh); }
+  .game__info { bottom: calc(min(108px, 12.5vh) + 70px); }
+}
+
 /* ---------- the stage: the leaving game drops away, the new one swings in ---------- */
 .stage { container-type: inline-size; position: absolute; width: calc(var(--R) * 1.05); height: calc(var(--R) * 1.05); left: 0; top: calc(50% - var(--R) * .66); }
 .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translate(-45%, -50%) rotate(28deg) scale(.6); transition: transform .75s cubic-bezier(.25, .9, .25, 1), opacity .45s, visibility 0s .75s; }
