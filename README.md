@@ -61,8 +61,8 @@ markers is edited as before.
 
 ## Shop and payment
 
-Checkout (`checkout.html`) offers cash on delivery, InstaPay (after you write the address in the
-dashboard) and Paymob. Ordering needs the Node server: on static hosting the pages show, but nobody can order.
+Checkout (`checkout.html`) offers InstaPay (after you write the address in the dashboard) and Paymob.
+Cash on delivery is off; `CASH_ON_DELIVERY=1` in `.env` turns it on. Ordering needs the Node server: on static hosting the pages show, but nobody can order.
 Orders and quantities are kept in `data/` (private, never uploaded to GitHub: **back this folder up**).
 
 Paymob: copy `.env.example` to `.env` and fill it in yourself (`SITE_URL`, secret key, public key,

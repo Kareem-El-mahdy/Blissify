@@ -329,7 +329,7 @@
       el('h3', {}, 'Payment and delivery'),
       el('label', { className: 'field' }, el('span', {}, 'Delivery fee (EGP), added to every order'), fee),
       field('InstaPay number', s, 'instapayAddress', { max: 80, hint: 'The customer sees: "Send (total) by InstaPay to: (this number). Then write the name or reference number of your transfer below. We ship your order once we confirm the payment." InstaPay is offered only when this is filled.' }),
-      el('p', { className: 'hint' }, 'Cash on delivery is always offered.'),
+      el('p', { className: 'hint' }, 'Cash on delivery is off. It is offered only when the .env file has CASH_ON_DELIVERY=1.'),
       el('p', { className: 'hint' }, missing.length ? `Paymob is not offered yet. Missing in the .env file: ${missing.join(', ')}` : 'Paymob is ready.'));
   }
 

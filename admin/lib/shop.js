@@ -249,7 +249,8 @@ function createShop({ root, env = {}, fetchImpl = (...a) => fetch(...a), now = (
     return {
       products: (c.games || []).map((g) => ({ id: g.id, name: g.name, description: g.description || '', price: g.price, oldPrice: g.oldPrice, image: g.images[0].src, images: g.images.map((m) => m.src), available: levels[g.id] || 0 })),
       deliveryFee: s.deliveryFee,
-      methods: { cod: true, instapay: s.instapayAddress ? { address: s.instapayAddress } : null, paymob: !paymob.missing.length },
+      methods: { cod: env.CASH_ON_DELIVERY === '1',      // off unless the .env file turns it on
+        instapay: s.instapayAddress ? { address: s.instapayAddress } : null, paymob: !paymob.missing.length },
       governorates: GOVERNORATES, maxQuantity: MAX_QTY,
     };
   }

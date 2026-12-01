@@ -204,6 +204,7 @@
           label.appendChild(input); label.appendChild(document.createTextNode(NAMES[m]));
           $('methods').appendChild(label);
         });
+        if (!$('methods').children.length) { form.hidden = true; return say('Online ordering is not available right now.', 'Contact us to order', 'index.html#contactus'); }
         form.addEventListener('input', sums); form.addEventListener('change', sums);
         sums();
       }).catch(function () {
