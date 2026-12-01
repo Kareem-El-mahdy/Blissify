@@ -49,6 +49,7 @@
   .done { text-align: center; }
   .done strong { display: block; font-size: 1.15rem; overflow-wrap: anywhere; }
   .link { color: var(--navy); font-weight: 700; }
+  .paylink { display: block; text-align: center; text-decoration: none; background: var(--navy); color: #fff; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .sk { display: block; height: 16px; margin-top: 12px; border-radius: 8px; background: linear-gradient(90deg, #ecebf5 30%, #f8f7fd 50%, #ecebf5 70%) 0 / 300% 100%; animation: sk 1.2s linear infinite; }
   .sk--pic { width: 90px; height: 90px; border-radius: 12px; margin-top: 0; }
@@ -107,7 +108,9 @@
           <div class="methods" id="methods"></div>
           <div id="instapay" hidden>
             <div class="instapay" id="instapay-text"></div>
-            <label style="margin-top:10px">Your InstaPay name or transfer reference (if you already sent it) <input name="transferRef" maxlength="80"></label>
+            <a class="pay paylink" id="instapay-link" target="_blank" rel="noopener" hidden>Tap here to pay with InstaPay</a>
+            <label style="margin-top:12px">The mobile number or InstaPay address you sent the money from <input name="transferRef" maxlength="80" placeholder="01xxxxxxxxx or name@instapay" autocomplete="off"></label>
+            <p class="notice" style="margin:6px 0 0">Write the exact number or InstaPay address the money left from. This is how we find your payment.</p>
           </div>
         </section>
 
@@ -148,17 +151,29 @@
         if (linkText) { var a = document.createElement('a'); a.className = 'link'; a.href = href; a.textContent = linkText; status.appendChild(a); }
       }
       function chosen() { var r = form.querySelector('input[name="method"]:checked'); return r ? r.value : ''; }
+      // the delivery price depends on the governorate once any of them has its own price
+      function fee() {
+        var g = form.elements.governorate.value, own = shop.deliveryFees || {};
+        if (g) return Object.prototype.hasOwnProperty.call(own, g) ? own[g] : shop.deliveryFee;
+        return Object.keys(own).length ? null : shop.deliveryFee;
+      }
       function sums() {
         var n = Math.max(1, Math.min(Number(qty.max) || 1, Math.floor(Number(qty.value) || 1)));
         var sub = Math.round(product.price * 100) * n / 100;
         $('subtotal').textContent = egp(sub);
-        $('delivery').textContent = shop.deliveryFee ? egp(shop.deliveryFee) : 'Free';
-        $('total').textContent = egp(sub + shop.deliveryFee);
+        var ship = fee(), total = egp(sub + (ship || 0));
+        $('delivery').textContent = ship === null ? 'Choose your governorate' : ship ? egp(ship) : 'Free';
+        $('total').textContent = ship === null ? total + ' + delivery' : total;
         var method = chosen();
         $('instapay').hidden = method !== 'instapay';
         if (method === 'instapay') {
-          $('instapay-text').textContent = 'Send ' + egp(sub + shop.deliveryFee) + ' by InstaPay to: ' + shop.methods.instapay.address + '\nThen write the name or reference number of your transfer below.\nWe ship your order once we confirm the payment.';
+          var way = shop.methods.instapay;
+          $('instapay-text').textContent = ship === null ? 'Choose your governorate first to see the amount to send.'
+            : '1. Send ' + total + (way.link ? ' using the button below' : '') + (way.address ? ' (InstaPay: ' + way.address + ')' : '') + '.\n2. Come back here and write where you sent it from.\n3. Press "Place order". We ship after we confirm the payment.';
+          $('instapay-link').hidden = !way.link || ship === null;
+          if (way.link) $('instapay-link').href = way.link;
         }
+        form.elements.transferRef.required = method === 'instapay';
         $('pay').textContent = method === 'paymob' ? 'Continue to payment' : 'Place order';
       }
 
@@ -231,10 +246,15 @@
           var number = document.createElement('strong'); number.textContent = 'Order number: ' + order.orderId;
           var text = document.createElement('p');
           text.textContent = order.instapay
-            ? 'Please send ' + egp(order.total) + ' by InstaPay to ' + order.instapay.address + ' and keep your order number. We ship after we receive the transfer.'
+            ? 'We will check that ' + egp(order.total) + ' arrived by InstaPay from ' + customer.transferRef + ', then we ship. Keep your order number.'
             : 'You will pay ' + egp(order.total) + ' in cash when your order arrives.';
           var back = document.createElement('a'); back.className = 'link'; back.href = 'games.html'; back.textContent = 'Back to Games';
-          [title, number, text, back].forEach(function (n) { status.appendChild(n); });
+          var nodes = [title, number, text];
+          if (order.instapay && order.instapay.link) {
+            var again = document.createElement('a'); again.className = 'pay paylink'; again.target = '_blank'; again.rel = 'noopener'; again.href = order.instapay.link; again.textContent = 'Not sent yet? Tap here to pay with InstaPay';
+            nodes.push(again);
+          }
+          nodes.concat(back).forEach(function (n) { status.appendChild(n); });
           window.scrollTo(0, 0);
         }).catch(function (err) {
           button.disabled = false;

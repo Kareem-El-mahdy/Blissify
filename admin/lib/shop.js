@@ -66,7 +66,9 @@ function createShop({ root, env = {}, fetchImpl = (...a) => fetch(...a), now = (
   const content = () => JSON.parse(fs.readFileSync(path.join(root, 'content', 'site.json'), 'utf8'));
   const orders = () => read('orders.json', []);
   const stock = () => read('stock.json', {});
-  const settings = (c) => ({ deliveryFee: 0, instapayAddress: '', ...(c.shop || {}) });
+  const settings = (c) => ({ deliveryFee: 0, deliveryFees: {}, instapayAddress: '', instapayLink: '', ...(c.shop || {}) });
+  // a governorate can have its own delivery price; the others pay the general one
+  const feeFor = (info, governorate) => (Object.hasOwn(info.deliveryFees, governorate) ? info.deliveryFees[governorate] : info.deliveryFee);
   const statsData = () => { const s = read('stats.json', {}); return s.days ? s : { days: {} }; };   // older files had no days
 
   // moves an order to another status and gives back / takes the stock it holds
@@ -248,9 +250,9 @@ function createShop({ root, env = {}, fetchImpl = (...a) => fetch(...a), now = (
     const c = content(), s = settings(c), levels = stock();
     return {
       products: (c.games || []).map((g) => ({ id: g.id, name: g.name, description: g.description || '', price: g.price, oldPrice: g.oldPrice, image: g.images[0].src, images: g.images.map((m) => m.src), available: levels[g.id] || 0 })),
-      deliveryFee: s.deliveryFee,
+      deliveryFee: s.deliveryFee, deliveryFees: s.deliveryFees,
       methods: { cod: env.CASH_ON_DELIVERY === '1',      // off unless the .env file turns it on
-        instapay: s.instapayAddress ? { address: s.instapayAddress } : null, paymob: !paymob.missing.length },
+        instapay: s.instapayAddress || s.instapayLink ? { address: s.instapayAddress, link: s.instapayLink } : null, paymob: !paymob.missing.length },
       governorates: GOVERNORATES, maxQuantity: MAX_QTY,
     };
   }
@@ -308,6 +310,12 @@ function createShop({ root, env = {}, fetchImpl = (...a) => fetch(...a), now = (
     if (!METHODS.includes(method) || !info.methods[method]) throw new ShopError(422, 'Choose a payment method');
     if (!Array.isArray(body.items) || !body.items.length || body.items.length > 20) throw new ShopError(422, 'Your order is empty');
     const customer = customerOf(body.customer);
+    if (method === 'instapay') {
+      // we match the transfer by where it came from
+      const from = customer.transferRef.replace(/\s+/g, '');
+      if (!PHONE.test(from.replace(/-/g, '')) && !/^[^\s@<>"]{2,50}@[A-Za-z0-9.-]{2,30}$/.test(from)) throw new ShopError(422, 'Write the mobile number or InstaPay address you sent the money from');
+      customer.transferRef = from;
+    }
     const phone = customer.phone.replace(/^\+?2(?=01)/, '');
     const open = orders().filter((o) => phoneOf(o) === phone && ['new', 'awaiting_transfer', 'awaiting_payment'].includes(o.status) && now() - Date.parse(o.createdAt) < 86400000);
     if (open.length >= MAX_OPEN_ORDERS) throw new ShopError(429, 'You already have several orders waiting. Please contact us to add more');
@@ -322,9 +330,10 @@ function createShop({ root, env = {}, fetchImpl = (...a) => fetch(...a), now = (
       return { id: p.id, name: p.name, qty: i.qty, price: p.price };
     });
     const subtotal = items.reduce((n, i) => n + Math.round(i.price * 100) * i.qty, 0) / 100;
+    const deliveryFee = feeFor(info, customer.governorate);
     const order = {
       id: `BL-${crypto.randomBytes(8).toString('hex').toUpperCase()}`, createdAt: new Date(now()).toISOString(),
-      method, status: 'cancelled', items, subtotal, deliveryFee: info.deliveryFee, total: Math.round((subtotal + info.deliveryFee) * 100) / 100, customer,
+      method, status: 'cancelled', items, subtotal, deliveryFee, total: Math.round((subtotal + deliveryFee) * 100) / 100, customer,
     };
     move(order, { cod: 'new', instapay: 'awaiting_transfer', paymob: 'awaiting_payment' }[method], levels);
     const list = orders(); list.push(order);
@@ -384,7 +393,7 @@ function createShop({ root, env = {}, fetchImpl = (...a) => fetch(...a), now = (
       if (!o) throw new ShopError(404, 'Order not found');
       return { orderId: o.id, status: o.status, method: o.method, total: o.total };
     },
-    adminData() { expire(); const list = orders(); return { customers: customers(list, leads()), orders: list.slice().reverse(), stock: stock(), statuses: STATUSES, paymobMissing: paymob.missing }; },
+    adminData() { expire(); const list = orders(); return { customers: customers(list, leads()), orders: list.slice().reverse(), stock: stock(), statuses: STATUSES, paymobMissing: paymob.missing, governorates: GOVERNORATES }; },
     setStatus(id, status) {
       if (!STATUSES.includes(status)) throw new ShopError(422, 'Unknown status');
       return change(id, (o, levels) => move(o, status, levels));
@@ -398,4 +407,4 @@ function createShop({ root, env = {}, fetchImpl = (...a) => fetch(...a), now = (
   };
 }
 
-module.exports = { createShop, signature, ShopError, STATUSES };
+module.exports = { createShop, signature, ShopError, STATUSES, GOVERNORATES };

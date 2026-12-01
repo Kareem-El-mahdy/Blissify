@@ -53,6 +53,7 @@ function choice(v, where, allowed) {
   const s = v == null ? '' : v;
   return allowed.includes(s) ? s : fail(where, 'choose one from the list');
 }
+const { GOVERNORATES } = require('./shop');
 const IMAGES = ['png', 'jpg', 'jpeg', 'webp'];
 const VIDEOS = ['mp4'];
 
@@ -143,9 +144,20 @@ function validate(input, root) {
   const sh = input.shop == null ? {} : obj(input.shop, 'Shop settings');
   const fee = sh.deliveryFee == null ? 0 : sh.deliveryFee;
   if (typeof fee !== 'number' || !Number.isFinite(fee) || fee < 0 || fee > 10000) fail('Delivery fee', 'must be 0 or more');
+  const own = sh.deliveryFees == null ? {} : obj(sh.deliveryFees, 'Delivery prices');
+  const deliveryFees = {};
+  for (const [governorate, value] of Object.entries(own)) {
+    if (!GOVERNORATES.includes(governorate)) fail('Delivery prices', 'unknown governorate');
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100000) fail(`Delivery price of ${governorate}`, 'must be a number, 0 or more');
+    deliveryFees[governorate] = Math.round(value * 100) / 100;
+  }
+  const instapayLink = text(sh.instapayLink, 'InstaPay payment link', { max: 300, optional: true });
+  if (instapayLink && !/^https:\/\/[^\s"'<>]+$/.test(instapayLink)) fail('InstaPay payment link', 'must start with https://');
   const shop = {
     deliveryFee: Math.round(fee * 100) / 100,
+    deliveryFees,
     instapayAddress: text(sh.instapayAddress, 'InstaPay address', { max: 80, optional: true }),
+    instapayLink,
   };
   return { version: 1, stats, partners, academy, testimonials, services, games, shop };
 }

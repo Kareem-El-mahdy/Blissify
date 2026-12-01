@@ -191,3 +191,7 @@ body:has(#login:not([hidden])) { background: var(--navy); }
 .tiles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 .tile.text strong { white-space: normal; font-size: 1.05rem; }
 .tile small { font-size: .8rem; line-height: 1.4; }
+
+.delivery { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
+.delivery h4 { margin: 0; }
+.delivery .tools { display: flex; flex-wrap: wrap; gap: 8px; }

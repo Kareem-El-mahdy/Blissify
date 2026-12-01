@@ -320,6 +320,48 @@
       el('label', { className: 'field' }, el('span', {}, left ? 'Available now (goes down with each order)' : 'Available now: sold out on the website'), input), update);
   }
 
+  // write a price, choose one or more governorates, press Apply
+  function deliveryPrices(s) {
+    if (!s.deliveryFees) s.deliveryFees = {};
+    if (!state.picked) state.picked = new Set();
+    const all = state.shop.governorates || [];
+    const price = el('input', { type: 'number', min: '0', step: 'any', value: state.price || '', placeholder: 'For example 60' });
+    price.oninput = () => { state.price = price.value; };
+    const chips = all.map((g) => {
+      const own = Object.prototype.hasOwnProperty.call(s.deliveryFees, g);
+      const chip = el('button', { type: 'button', className: state.picked.has(g) ? 'active' : '' }, own ? `${g} · ${s.deliveryFees[g]} EGP` : g);
+      chip.setAttribute('aria-pressed', String(state.picked.has(g)));
+      chip.onclick = () => {
+        const on = !state.picked.has(g);
+        if (on) state.picked.add(g); else state.picked.delete(g);
+        chip.className = on ? 'active' : ''; chip.setAttribute('aria-pressed', String(on));
+      };
+      return chip;
+    });
+    const done = (text) => { state.picked.clear(); changed(); render(); message(text, 'ok'); };
+    return el('div', { className: 'delivery' },
+      el('h4', {}, 'Delivery price by governorate'),
+      el('label', { className: 'field' }, el('span', {}, '1. Price (EGP)'), price),
+      el('p', { className: 'hint' }, '2. Choose the governorates that pay this price (you can choose several):'),
+      el('div', { className: 'chips inline' }, ...chips),
+      el('div', { className: 'tools' },
+        button('Select all', () => { all.forEach((g) => state.picked.add(g)); render(); }),
+        button('Clear selection', () => { state.picked.clear(); render(); }),
+        button('3. Apply price', () => {
+          const value = Number(price.value);
+          if (price.value === '' || !(value >= 0)) return message('Write the price first');
+          if (!state.picked.size) return message('Choose at least one governorate');
+          const n = state.picked.size;
+          state.picked.forEach((g) => { s.deliveryFees[g] = value; });
+          return done(`${n} governorate(s) now cost ${value} EGP. Press Save to update the website.`);
+        }, 'primary'),
+        button('Back to the general price', () => {
+          if (!state.picked.size) return message('Choose at least one governorate');
+          state.picked.forEach((g) => { delete s.deliveryFees[g]; });
+          return done('Done. Press Save to update the website.');
+        })));
+  }
+
   function shopSettings(c) {
     const s = c.shop;
     const fee = el('input', { type: 'number', min: '0', step: 'any', value: s.deliveryFee });
@@ -327,8 +369,10 @@
     const missing = state.shop.paymobMissing;
     return el('section', { className: 'card' },
       el('h3', {}, 'Payment and delivery'),
-      el('label', { className: 'field' }, el('span', {}, 'Delivery fee (EGP), added to every order'), fee),
-      field('InstaPay number', s, 'instapayAddress', { max: 80, hint: 'The customer sees: "Send (total) by InstaPay to: (this number). Then write the name or reference number of your transfer below. We ship your order once we confirm the payment." InstaPay is offered only when this is filled.' }),
+      el('label', { className: 'field' }, el('span', {}, 'General delivery fee (EGP), for governorates without their own price'), fee),
+      deliveryPrices(s),
+      field('InstaPay payment link', s, 'instapayLink', { max: 300, type: 'url', hint: 'From your InstaPay app (https://ipn.eg/...). The customer sees a "Tap here to pay with InstaPay" button that opens it.' }),
+      field('InstaPay number', s, 'instapayAddress', { max: 80, hint: 'Optional, shown next to the button. InstaPay is offered when the link or the number is filled.' }),
       el('p', { className: 'hint' }, 'Cash on delivery is off. It is offered only when the .env file has CASH_ON_DELIVERY=1.'),
       el('p', { className: 'hint' }, missing.length ? `Paymob is not offered yet. Missing in the .env file: ${missing.join(', ')}` : 'Paymob is ready.'));
   }
@@ -385,7 +429,7 @@
           row('Date', new Date(o.createdAt).toLocaleString('en-GB')),
           row('Products', o.items.map((i) => `${i.qty} x ${i.name}`).join(', ')),
           row('Payment', METHOD_NAMES[o.method]),
-          row('InstaPay reference', c.transferRef),
+          row('InstaPay sent from', c.transferRef),
           row('Customer', c.name), row('Mobile', c.phone), row('Email', c.email),
           row('Address', `${c.address}, ${c.city}, ${c.governorate}`), row('Notes', c.notes),
           row('Warning', [o.amountWarning, o.stockWarning && 'check the quantity: not enough was left'].filter(Boolean).join(' · ')));
@@ -566,7 +610,7 @@
   }
   function render() {
     if (!state.content.games) state.content.games = [];
-    if (!state.content.shop) state.content.shop = { deliveryFee: 0, instapayAddress: '' };
+    if (!state.content.shop) state.content.shop = { deliveryFee: 0, deliveryFees: {}, instapayAddress: '', instapayLink: '' };
     $('tabs').replaceChildren(...PAGES.flatMap(([id, label, , path]) => {
       const b = el('button', { type: 'button', className: id === state.page ? 'active' : '', onclick: () => open(id) }, icon(path), el('span', {}, label));
       b.setAttribute('aria-current', id === state.page ? 'page' : 'false');
