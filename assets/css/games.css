@@ -68,7 +68,9 @@
 .show:not(.is-live) .scene:first-child { opacity: 1; visibility: visible; transform: none; }
 .show .reset, .show .reset * { transition: none !important; }
 .scene .plain { position: absolute; left: 18%; top: 14%; width: 64%; height: 68%; object-fit: contain; filter: drop-shadow(0 2cqw 3cqw rgba(0, 0, 0, .45)); }
-.viewer { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: cover; border-radius: 20px; z-index: 8; opacity: 0; visibility: hidden; transform: scale(.9); transition: .35s; box-shadow: 0 20px 40px rgba(0, 0, 0, .4); }
+/* a chosen picture takes the place of the animation: no frame, so a cut-out picture sits straight on the circle */
+.viewer { position: absolute; inset: 4% 3% 6%; width: 94%; height: 90%; object-fit: contain; border-radius: 20px; z-index: 8; opacity: 0; visibility: hidden; transform: scale(.9); transition: .35s; filter: drop-shadow(0 2cqw 3cqw rgba(0, 0, 0, .4)); pointer-events: none; }
+.stage.is-photo .scene.on { opacity: 0; visibility: hidden; transform: scale(.85); transition: transform .35s, opacity .25s, visibility 0s .25s; }
 .viewer.show-it { opacity: 1; visibility: visible; transform: none; }
 
 /* ---------- Double Game: cards rise from behind the box, then keep turning to their questions ---------- */

@@ -42,10 +42,17 @@
     startTurning(scene);
   }
 
+  // a chosen picture replaces the animation; an empty one brings the animation back
+  function photo(src) {
+    if (src) viewer.src = src;
+    viewer.classList.toggle('show-it', !!src);
+    viewer.parentNode.classList.toggle('is-photo', !!src);
+  }
+
   function reset(game) {
     var buttons = game.querySelectorAll('.game__thumbs button');
     if (buttons.length) press(buttons, buttons[0]);
-    viewer.classList.remove('show-it');
+    photo('');
     var plain = sceneOf(game).querySelector('.plain');
     if (plain) plain.src = plain.getAttribute('data-first');
   }
@@ -79,7 +86,7 @@
       var game = thumb.closest('.game'), scene = sceneOf(game), plain = scene.querySelector('.plain'), src = thumb.getAttribute('data-photo');
       press(game.querySelectorAll('.game__thumbs button'), thumb);
       if (plain) { plain.src = src; return; }
-      if (src) { viewer.src = src; viewer.classList.add('show-it'); stopTurning(); } else { viewer.classList.remove('show-it'); replay(scene); }
+      if (src) { photo(src); stopTurning(); } else { photo(''); replay(scene); }
       return;
     }
     if (e.target.closest('.deck .box, .pbox')) replay(sceneOf(current));

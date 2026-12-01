@@ -537,8 +537,8 @@
         },
         {
           "src": "assets/games/double/photo-2.webp",
-          "width": 900,
-          "height": 900
+          "width": 800,
+          "height": 800
         },
         {
           "src": "assets/games/double/photo-3.webp",
@@ -591,6 +591,16 @@
         },
         {
           "src": "assets/games/last7/photo-5.webp",
+          "width": 720,
+          "height": 720
+        },
+        {
+          "src": "assets/games/last7/photo-6.webp",
+          "width": 720,
+          "height": 720
+        },
+        {
+          "src": "assets/games/last7/photo-7.webp",
           "width": 720,
           "height": 720
         }
