@@ -169,7 +169,7 @@
         if (method === 'instapay') {
           var way = shop.methods.instapay;
           $('instapay-text').textContent = ship === null ? 'Choose your governorate first to see the amount to send.'
-            : '1. Send ' + total + (way.link ? ' using the button below' : '') + (way.address ? ' (InstaPay: ' + way.address + ')' : '') + '.\n2. Come back here and write where you sent it from.\n3. Press "Place order". We ship after we confirm the payment.';
+            : '1. Send ' + total + (way.link ? ' using the button below' : '') + '.\n2. Come back here and write where you sent it from.\n3. Press "Place order". We ship after we confirm the payment.';
           $('instapay-link').hidden = !way.link || ship === null;
           if (way.link) $('instapay-link').href = way.link;
         }
